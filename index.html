@@ -72,22 +72,42 @@ html.country-reveal #ui{left:50%;right:auto;top:50%;bottom:auto;transform:transl
 html.country-reveal #ui .hd{font-size:13px;letter-spacing:.22em}
 html.country-reveal #ui .country-name{font-size:clamp(30px,6vw,58px);line-height:1.05;font-weight:900;margin:14px 0;color:var(--ac);text-transform:uppercase}
 html.country-reveal #ui .country-explain{font-size:clamp(14px,2vw,19px);line-height:1.45;font-weight:bold;max-width:620px;margin:0 auto 18px}
-#atlas-intro{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 45%,#e5d7b0 0,#c5b693 58%,#76684b 100%);overflow:hidden;color:#2b2a26;text-align:center}
-#atlas-intro.active{display:flex}
-#atlas-title{font:bold 13px "Courier New",monospace;letter-spacing:.28em;margin-bottom:22px}
-#atlas-globe{position:relative;width:min(72vw,480px);height:min(72vw,480px);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 24%,#a9c9cf 0,#5b9ca7 56%,#285c68 100%);border:9px solid #e8d8a9;box-shadow:inset -42px -18px 58px rgba(17,35,38,.55),inset 14px 12px 26px rgba(255,255,230,.62),0 0 0 5px #8b7146,0 25px 60px rgba(0,0,0,.4);transform:scale(.72);animation:atlasArrive .7s ease-out forwards;perspective:900px}
-#atlas-texture{position:absolute;inset:0;width:200%;height:100%;animation:none;transform:translate3d(0,0,0);transition:transform 5.6s cubic-bezier(.35,.02,.18,1);will-change:transform;filter:drop-shadow(3px 4px 0 rgba(35,39,25,.42))}
-#atlas-texture polygon{fill:#91b36c;stroke:#496344;stroke-width:5;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(2px 3px 0 rgba(35,55,34,.55))}
-#atlas-texture circle.atlas-stud{fill:#c6d995;stroke:#557448;stroke-width:2.2;filter:drop-shadow(1px 2px 0 rgba(31,51,30,.55))}
-#atlas-texture circle.atlas-stud-core{fill:#e2edb6;opacity:.8;stroke:none}
-#atlas-shade{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(90deg,rgba(13,28,36,.56),transparent 25%,transparent 66%,rgba(13,28,36,.62)),radial-gradient(ellipse at 39% 32%,transparent 36%,rgba(15,28,28,.38) 100%),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.035) 23px 24px);box-shadow:inset 0 0 0 5px rgba(255,244,202,.32)}
-#atlas-country{font:bold clamp(28px,5vw,52px) "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:24px;opacity:0;transform:translateY(12px);text-shadow:2px 2px 0 #efe6cf}
-#atlas-country.show{animation:countryFlash 1.7s ease forwards}
-#atlas-globe.zoom-out{animation:atlasZoomOut 1.35s cubic-bezier(.2,.75,.2,1) forwards}
-@keyframes atlasSpin{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
-@keyframes atlasArrive{to{transform:scale(1)}}
-@keyframes atlasZoomOut{to{transform:scale(3.8);opacity:0}}
-@keyframes countryFlash{0%{opacity:0;transform:translateY(12px)}15%,80%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+#atlas-intro{position:absolute;inset:0;z-index:20;display:none;overflow:hidden;background:#070d0c;opacity:0;cursor:pointer;transition:opacity .8s ease;-webkit-tap-highlight-color:transparent}
+#atlas-intro.active{display:block}
+#atlas-intro.on{opacity:1}
+#oc-bg,#oc-globe,#oc-letter,#oc-vig{position:absolute;inset:0;width:100%;height:100%}
+#oc-bg{transform-origin:50% 60%;transition:filter 1.2s ease}
+#oc-bg svg,#oc-letter svg{width:100%;height:100%;display:block}
+#oc-globe,#oc-vig{pointer-events:none}
+#oc-globe{transition:opacity 1s ease}
+#oc-vig{background:radial-gradient(ellipse at 50% 55%,transparent 40%,rgba(2,6,6,.8) 100%)}
+#oc-letter{opacity:0;pointer-events:none;transform-origin:50% 40%;transition:opacity 1s .3s,transform .9s ease-in}
+#oc-letter text{font-family:"Courier New",Courier,monospace;text-anchor:middle;fill:#2b2a26}
+#oc-skip{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));font:11px "Courier New",Courier,monospace;letter-spacing:.2em;color:#cdbf94;opacity:.55;pointer-events:none;text-transform:uppercase}
+#atlas-intro.letter #oc-bg{filter:blur(7px) brightness(.5)}
+#atlas-intro.letter #oc-globe{opacity:0}
+#atlas-intro.letter #oc-letter{opacity:1}
+#atlas-intro.leave #oc-letter{opacity:0;transform:scale(1.5);transition:opacity .8s,transform .9s ease-in}
+.oc-rain{animation:ocRain .5s linear infinite}
+.oc-flick{animation:ocFlick 4.5s ease-in-out infinite}
+#oc-rise{transform:translateY(340px)}
+#atlas-intro.letter #oc-rise{animation:ocRise 1.5s .5s cubic-bezier(.2,.8,.2,1) both}
+#oc-push{transform-origin:500px 500px}
+#atlas-intro.letter #oc-push{animation:ocPush 8s 1s ease-out both}
+#oc-sway{transform-origin:500px 800px}
+#atlas-intro.letter #oc-sway{animation:ocSway 4.6s 1.5s ease-in-out infinite}
+#oc-stamp{transform-box:fill-box;transform-origin:center;opacity:0}
+#atlas-intro.letter #oc-stamp{animation:ocStamp .4s 2.7s cubic-bezier(.3,1.5,.5,1) both}
+#oc-theatre{opacity:0}
+#atlas-intro.letter #oc-theatre{animation:ocFade 1.2s 1.8s both}
+@keyframes ocRain{to{transform:translateY(64px)}}
+@keyframes ocFlick{0%,100%{opacity:1}45%{opacity:.88}60%{opacity:.97}}
+@keyframes ocRise{from{transform:translateY(340px)}to{transform:none}}
+@keyframes ocPush{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes ocSway{0%,100%{transform:rotate(-.5deg) translateY(0)}50%{transform:rotate(.5deg) translateY(-6px)}}
+@keyframes ocStamp{from{opacity:0;transform:scale(2.4)}to{opacity:.92;transform:none}}
+@keyframes ocFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.oc-rain,.oc-flick,#atlas-intro.letter #oc-sway{animation:none}}
 
 /* Welcome War-Room Board */
 #welcome{position:absolute;inset:0;z-index:10;background:#c5b693;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .35s ease}
@@ -306,10 +326,73 @@ html.embed #stage{max-width:none;border:0}
     <button id="engage" type="button" onclick="window.startWardle&&window.startWardle()">Engage</button>
   </div>
 </div>
-</div><div id="atlas-intro" aria-hidden="true">
-  <div id="atlas-title">WARDLE · GLOBAL THEATRE</div>
-  <div id="atlas-globe"><svg id="atlas-texture" viewBox="0 0 2000 500" preserveAspectRatio="none" aria-hidden="true"></svg><div id="atlas-shade"></div></div>
-  <div id="atlas-country"></div>
+</div><div id="atlas-intro" aria-hidden="true" role="presentation">
+<div id="oc-bg"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="ocW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16262a"/><stop offset="1" stop-color="#0a1311"/></linearGradient>
+<linearGradient id="ocD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c17"/><stop offset=".5" stop-color="#2d1a0e"/><stop offset="1" stop-color="#150b05"/></linearGradient>
+<linearGradient id="ocN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c33"/><stop offset="1" stop-color="#1b3a58"/></linearGradient>
+<linearGradient id="ocC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd596" stop-opacity=".5"/><stop offset="1" stop-color="#ffd596" stop-opacity="0"/></linearGradient>
+<radialGradient id="ocP"><stop offset="0" stop-color="#ffc874" stop-opacity=".5"/><stop offset="1" stop-color="#ffc874" stop-opacity="0"/></radialGradient>
+<pattern id="ocR" width="44" height="64" patternUnits="userSpaceOnUse"><path d="M10 0L4 28M32 34L26 62M20 16L16 34" stroke="#a9c4dd" stroke-opacity=".5" stroke-width="1.4"/></pattern>
+<clipPath id="ocWin"><rect x="1010" y="116" width="340" height="330"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="url(#ocW)"/>
+<rect x="40" y="64" width="478" height="570" fill="#2a190d" stroke="#0f0904" stroke-width="4"/><rect x="54" y="78" width="450" height="544" fill="#120b06"/><g id="ocBooks"></g>
+<rect x="548" y="104" width="378" height="212" fill="#2a1a0e" stroke="#0e0905" stroke-width="4"/><rect x="562" y="118" width="350" height="184" fill="#5f7f84"/>
+<g id="ocMaps" transform="translate(567 128) scale(.34)" fill="#d9ca94" stroke="#5a4a28" stroke-width="3"></g>
+<g fill="#a02828"><circle cx="640" cy="170" r="4"/><circle cx="740" cy="190" r="4"/><circle cx="830" cy="200" r="4"/></g>
+<g transform="rotate(-3 640 430)"><rect x="590" y="360" width="110" height="140" fill="#d9ccaa"/><path d="M604 384h80M604 400h70M604 416h82M604 432h60" stroke="#6b5c3a" stroke-width="2"/><circle cx="645" cy="366" r="6" fill="#a02828"/></g>
+<g transform="rotate(4 790 430)"><rect x="730" y="350" width="120" height="150" fill="#cdbf94"/><path d="M744 380h92M744 396h84M744 412h92M744 428h70" stroke="#6b5c3a" stroke-width="2"/><circle cx="790" cy="356" r="6" fill="#2b2a26"/></g>
+<rect x="996" y="102" width="368" height="358" fill="#24170d"/><rect x="1010" y="116" width="340" height="330" fill="url(#ocN)"/>
+<circle cx="1260" cy="190" r="22" fill="#d7e2ee" opacity=".35"/>
+<path d="M1010 446V370l40-18 30 14 34-30 40 22 36-24 52 20 50-22 58 28v86z" fill="#0a1522"/>
+<g fill="#f0c36a" opacity=".7"><rect x="1062" y="384" width="6" height="8"/><rect x="1150" y="372" width="6" height="8"/><rect x="1232" y="388" width="6" height="8"/><rect x="1300" y="380" width="6" height="8"/></g>
+<g clip-path="url(#ocWin)"><g class="oc-rain"><rect x="1010" y="52" width="340" height="460" fill="url(#ocR)"/></g></g>
+<path d="M1180 116v330M1010 281h340" stroke="#24170d" stroke-width="10"/><rect x="982" y="452" width="396" height="16" fill="#35210f"/>
+<rect x="1410" y="110" width="170" height="150" fill="#2a1a0e" stroke="#0e0905" stroke-width="4"/><rect x="1422" y="122" width="146" height="126" fill="#c9bb8c"/>
+<path d="M1422 154h146M1422 186h146M1422 218h146M1460 122v126M1500 122v126M1540 122v126" stroke="#6b5c3a" stroke-width="1.2"/><path d="M1440 230L1500 176L1540 190" stroke="#a02828" stroke-width="3" fill="none"/>
+<g id="ocCab"></g>
+<rect y="632" width="1600" height="268" fill="url(#ocD)"/><rect y="632" width="1600" height="6" fill="#7a4f2a" opacity=".8"/>
+<path d="M0 700C400 690 900 712 1600 696M0 770C500 760 1000 784 1600 768M0 840C400 834 1000 850 1600 838" stroke="#000" stroke-opacity=".25" fill="none" stroke-width="2"/>
+<g class="oc-flick"><circle cx="415" cy="610" r="300" fill="url(#ocP)"/><ellipse cx="700" cy="780" rx="560" ry="130" fill="url(#ocP)"/><path d="M338 624L492 624L880 900L80 900Z" fill="url(#ocC)"/></g>
+<path d="M520 690h600l60 150H470z" fill="#1c2a21" stroke="#0a120d" stroke-width="3"/>
+<g transform="rotate(6 1085 768)"><rect x="1010" y="716" width="150" height="104" fill="#d9ccaa"/><path d="M1030 740h110M1030 756h100M1030 772h110" stroke="#6b5c3a" stroke-width="2"/></g>
+<g transform="rotate(-8 1230 800)"><rect x="1170" y="760" width="150" height="100" fill="#b89458" stroke="#4a3a1c" stroke-width="2"/><rect x="1190" y="780" width="70" height="18" fill="#a02828"/></g>
+<ellipse cx="1400" cy="760" rx="34" ry="11" fill="#e8dcc0"/><path d="M1366 760v36q34 18 68 0v-36" fill="#e8dcc0"/><ellipse cx="1400" cy="762" rx="28" ry="8" fill="#3a2214"/>
+<ellipse cx="290" cy="790" rx="70" ry="16" fill="#101a15"/><path d="M290 786C292 700 330 640 380 596" stroke="#9a8650" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M330 612Q405 520 500 612Q415 628 330 612Z" fill="#1f6a45" stroke="#0b2a1b" stroke-width="4"/><path d="M360 596Q405 548 450 592" stroke="#4fae7c" stroke-opacity=".6" fill="none" stroke-width="5"/>
+<ellipse cx="415" cy="620" rx="52" ry="9" fill="#ffe2a6" class="oc-flick"/>
+</svg></div>
+<canvas id="oc-globe"></canvas>
+<div id="oc-vig"></div>
+<div id="oc-letter"><svg viewBox="0 0 1000 900" preserveAspectRatio="xMidYMax meet" aria-label="Classified assignment letter">
+<defs>
+<filter id="ocSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".6"/></filter>
+<linearGradient id="ocPa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e2b8"/><stop offset="1" stop-color="#dcc791"/></linearGradient>
+<g id="ocHb"><path d="M60 900L170 700L340 730L330 900Z" fill="#3a4636"/><path d="M170 700L340 730L330 764L158 732Z" fill="#d8ceb0" stroke="#7a6f52" stroke-width="2"/><path d="M178 706C176 640 220 606 262 598L292 560L338 604L346 726Z" fill="#d6a077" stroke="#4a2e1f" stroke-width="3"/><path d="M200 690C206 660 226 640 250 632" fill="none" stroke="#a8764f" stroke-width="3"/></g>
+<g id="ocHf"><path d="M300 668C292 630 304 596 326 570C340 554 362 566 356 586C348 612 346 640 352 668Z" fill="#e0ab82" stroke="#4a2e1f" stroke-width="3"/><ellipse cx="338" cy="570" rx="8" ry="11" fill="#f0c9a8" transform="rotate(14 338 570)"/></g>
+</defs>
+<g id="oc-rise"><g id="oc-push"><g id="oc-sway">
+<use href="#ocHb"/><use href="#ocHb" transform="translate(1000 0) scale(-1 1)"/>
+<g filter="url(#ocSh)"><rect x="280" y="60" width="440" height="590" rx="3" fill="url(#ocPa)" stroke="#8d7648" stroke-width="2"/></g>
+<circle cx="640" cy="560" r="34" fill="none" stroke="#8a6a38" stroke-opacity=".25" stroke-width="5"/>
+<text x="500" y="112" font-size="22" font-weight="bold" letter-spacing="3">JOINT INTELLIGENCE BUREAU</text>
+<text x="500" y="136" font-size="13" letter-spacing="2">OFFICE OF STRATEGIC ASSESSMENT</text>
+<path d="M320 150h360M320 156h360" stroke="#5a4a28" stroke-width="1.5"/>
+<text x="500" y="190" font-size="14" letter-spacing="2">MEMORANDUM · EYES ONLY</text>
+<text x="500" y="212" font-size="12">REF: WS/7 · NIGHT DESK</text>
+<g id="oc-theatre"><text x="500" y="298" font-size="16" font-weight="bold" letter-spacing="1">YOUR ASSIGNED THEATRE OF OPERATIONS</text>
+<text id="oc-country" x="500" y="388" font-size="64" font-weight="bold" style="fill:#8c2f2f"></text>
+<path d="M330 410h340" stroke="#5a4a28" stroke-width="2"/><circle cx="500" cy="410" r="7" fill="#efe0b4" stroke="#5a4a28" stroke-width="2"/>
+<text x="500" y="462" font-size="14">Origin of launch confirmed.</text><text x="500" y="484" font-size="14">Select your decade, arm your</text><text x="500" y="506" font-size="14">projectile and proceed.</text></g>
+<text x="500" y="572" font-size="12">Authorised: Director of Operations</text>
+<path d="M440 596c14-18 22 12 36-6s18 10 34-4 20 6 34-2" stroke="#2b2a26" stroke-width="2" fill="none"/>
+<text x="500" y="632" font-size="11" letter-spacing="3">DESTROY AFTER READING</text>
+<g transform="translate(588 252) rotate(-12)"><g id="oc-stamp"><rect x="-100" y="-26" width="200" height="50" fill="none" stroke="#a02828" stroke-width="5"/><text y="10" font-size="30" font-weight="bold" letter-spacing="4" style="fill:#a02828">TOP SECRET</text></g></g>
+<use href="#ocHf"/><use href="#ocHf" transform="translate(1000 0) scale(-1 1)"/>
+</g></g></g></svg></div>
+<div id="oc-skip">Click to skip</div>
 </div>
 </div>
 <script>
@@ -1453,64 +1536,88 @@ try{if(window.self!==window.top)document.documentElement.classList.add('embed')}
   document.addEventListener('focusout',()=>{setTimeout(syncViewport,120)});
 })();
 window.startWardle=function(){
-  const w=$('welcome'),atlas=$('atlas-intro'),globe=$('atlas-globe'),tex=$('atlas-texture'),country=$('atlas-country');
+  const w=$('welcome'),A=$('atlas-intro'),cv=$('oc-globe'),bg=$('oc-bg');
   if(!w||w.dataset.done)return;
   w.dataset.done='1';
-  if(!atlas||!globe||!tex){if(w){w.classList.add('hide');setTimeout(()=>{w.style.display='none'},360)}return;}
+  const hideW=()=>{w.classList.add('hide');setTimeout(()=>{w.style.display='none'},360)};
+  if(!A||!cv||!cv.getContext){hideW();return}
+  function run(){
+    // The theatre is the game's own assigned origin (F.o), located via the existing C table.
+    const o=C.find(c=>c[0]===F.o)||C[0],name=F.o,LON=o[1],LAT=o[2];
+    let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+    const cols=['#5a2b24','#2c4a3b','#33405c','#6b5430','#3b2a21','#4a5a43','#7a3e2c','#26343f','#8a7a52'];
+    let bk='',cb='';
+    for(let r=0;r<4;r++){let x=60;const yb=80+r*136+120;while(x<486){const bw=13+(rnd()*15|0),bh=70+(rnd()*44|0);bk+=`<rect x="${x}" y="${yb-bh}" width="${bw}" height="${bh}" fill="${cols[rnd()*9|0]}" stroke="#0c0704"/>`;x+=bw+1}bk+=`<rect x="54" y="${yb}" width="450" height="12" fill="#3a2412"/>`}
+    for(let i=0;i<3;i++){const y=330+i*100;cb+=`<rect x="1396" y="${y}" width="190" height="94" fill="#223630" stroke="#0a1210" stroke-width="3"/><rect x="1456" y="${y+40}" width="70" height="9" rx="3" fill="#9a8650"/><rect x="1468" y="${y+14}" width="46" height="16" fill="#cbbd92"/>`}
+    $('ocBooks').innerHTML=bk;$('ocCab').innerHTML=cb;$('ocMaps').innerHTML=LAND.map(poly).join('');
+    const cn=$('oc-country');cn.textContent=name.toUpperCase();cn.setAttribute('font-size',Math.min(72,Math.floor(400/(name.length*.62))));
 
-  // Build a continuous two-world map so the atlas can rotate through a full cycle.
-  const mapMarkup=LAND.map(poly).join('');
-  const studs=[];
-  // Small raised studs give the continents the look of a vintage toy-brick atlas.
-  for(let y=24;y<490;y+=34){for(let x=18;x<990;x+=38){if(inLand(x,y))studs.push(`<circle class="atlas-stud" cx="${x}" cy="${y}" r="6.2"/><circle class="atlas-stud-core" cx="${x-1.5}" cy="${y-1.8}" r="2.1"/>`);}}
-  const studMarkup=studs.join('');
-  const dots=HUBS.map(h=>{const q=pp(h[0],h[1]);return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${Math.max(3.5,Math.min(6,h[2]/100))}" fill="#292820" stroke="#f2e5c2" stroke-width="2.1"/>`;}).join('');
-  // Two identical world strips create a seamless full revolution when the texture moves by one world width.
-  tex.setAttribute('viewBox','0 0 2000 500');
-  tex.innerHTML=`<g>${mapMarkup}${studMarkup}${dots}</g><g transform="translate(1000 0)">${mapMarkup}${studMarkup}${dots}</g>`;
-
-  // Explicitly reveal the atlas above the welcome screen before starting the transition.
-  atlas.style.display='flex';
-  atlas.setAttribute('aria-hidden','false');
-  atlas.classList.add('active');
-  w.classList.add('hide');
-  setTimeout(()=>{w.style.display='none'},360);
-
-  country.classList.remove('show');
-  country.textContent='';
-  globe.classList.remove('zoom-out');
-  tex.style.transition='none';
-  tex.style.transform='translate3d(0,0,0)';
-  if(tex._atlasSpin){tex._atlasSpin.cancel();tex._atlasSpin=null;}
-  // Animate one complete map-width across the spherical viewport: the repeated world strip makes this a seamless 360° turn.
-  const spin=tex.animate([
-    {transform:'translate3d(0,0,0)'},
-    {transform:'translate3d(-50%,0,0)'}
-  ],{duration:5600,easing:'cubic-bezier(.35,.02,.18,1)',fill:'forwards'});
-  tex._atlasSpin=spin;
-
-  let finished=false;
-  const finishAtlas=()=>{
-    if(finished)return;
-    finished=true;
-    country.textContent=F.o;
-    country.classList.add('show');
-    setTimeout(()=>{
-      globe.classList.add('zoom-out');
-      setTimeout(()=>{
-        atlas.classList.remove('active');
-        atlas.style.display='none';
-        atlas.setAttribute('aria-hidden','true');
-        // Reset for a clean state if the intro is replayed in a future session.
-        if(tex._atlasSpin){tex._atlasSpin.cancel();tex._atlasSpin=null;}
-        tex.style.transition='none';
-        tex.style.transform='translate3d(0,0,0)';
-      },1400);
-    },1700);
-  };
-  // The timer is a reliable fallback for browsers that do not dispatch transitionend on SVG.
-  spin.onfinish=finishAtlas;
-  setTimeout(finishAtlas,5900);
+    const D=Math.PI/180,ctx=cv.getContext('2d'),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+    const T0=400,SP=5800,HD=700,ZM=3000,LH=5400,tSE=T0+SP,tZS=tSE+HD,tZE=tZS+ZM,tEX=tZE+LH;
+    let W=0,H=0,vL=0,vT=22,cx=0,cy=0,R=1,t0=0,off=0,lett=false,done=false,raf=0,fail=0;
+    const P=(lo,la)=>{const l=(lo-vL)*D,f=la*D,t=vT*D,cf=Math.cos(f);return[cf*Math.sin(l),Math.cos(t)*Math.sin(f)-Math.sin(t)*cf*Math.cos(l),Math.sin(t)*Math.sin(f)+Math.cos(t)*cf*Math.cos(l)]};
+    const sc=p=>{let x=p[0],y=p[1];if(p[2]<0){const m=Math.hypot(x,y)||1;x/=m;y/=m}return[cx+R*x,cy-R*y]};
+    function fit(){W=A.clientWidth;H=A.clientHeight;const d=Math.min(window.devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+    function draw(now,mk){
+      ctx.clearRect(0,0,W,H);
+      // contact shadow, pedestal and brass meridian ring
+      ctx.save();ctx.translate(cx,cy+R*1.36);ctx.scale(1,.2);const sg=ctx.createRadialGradient(0,0,R*.1,0,0,R*1.1);sg.addColorStop(0,'rgba(0,0,0,.7)');sg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(0,0,R*1.1,0,7);ctx.fill();ctx.restore();
+      const bgd=ctx.createLinearGradient(cx-R*.1,0,cx+R*.1,0);bgd.addColorStop(0,'#6b4d22');bgd.addColorStop(.4,'#d1a85a');bgd.addColorStop(1,'#5a4019');
+      ctx.fillStyle=bgd;ctx.fillRect(cx-R*.05,cy+R*.9,R*.1,R*.45);
+      ctx.fillStyle='#4a2f14';ctx.beginPath();ctx.ellipse(cx,cy+R*1.38,R*.55,R*.12,0,0,7);ctx.fill();ctx.strokeStyle='#b48a3e';ctx.lineWidth=Math.max(1,R*.012);ctx.stroke();
+      // ocean
+      const og=ctx.createRadialGradient(cx-.3*R,cy-.35*R,.1*R,cx,cy,R);og.addColorStop(0,'#3a78a8');og.addColorStop(.5,'#1a4670');og.addColorStop(1,'#0a2038');
+      ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=og;ctx.fill();ctx.clip();
+      // landmasses (edges subdivided so they curve with the sphere)
+      ctx.beginPath();
+      for(const a of LAND){const n=a.length/2;let pl=null;
+        for(let i=0;i<=n;i++){const k=i%n,lo=a[2*k],la=a[2*k+1];
+          if(pl){let d=lo-pl[0];while(d>180)d-=360;while(d<-180)d+=360;const nn=Math.max(2,Math.ceil(Math.max(Math.abs(d),Math.abs(la-pl[1]))/3));for(let j=1;j<=nn;j++){const q=sc(P(pl[0]+d*j/nn,pl[1]+(la-pl[1])*j/nn));ctx.lineTo(q[0],q[1])}pl=[pl[0]+d,la]}
+          else{const q=sc(P(lo,la));ctx.moveTo(q[0],q[1]);pl=[lo,la]}}
+        ctx.closePath()}
+      ctx.fillStyle='#e6d8ae';ctx.fill();ctx.strokeStyle='#7a6232';ctx.lineWidth=Math.max(1,R*.006);ctx.lineJoin='round';ctx.stroke();
+      // graticule
+      ctx.strokeStyle='rgba(230,214,170,.2)';ctx.lineWidth=1;ctx.beginPath();
+      for(let lo=-180;lo<180;lo+=30){let pen=false;for(let la=-90;la<=90;la+=5){const p=P(lo,la);if(p[2]>0){const q=sc(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true}else pen=false}}
+      for(let la=-60;la<=60;la+=30){let pen=false;for(let lo=-180;lo<=180;lo+=5){const p=P(lo,la);if(p[2]>0){const q=sc(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true}else pen=false}}
+      ctx.stroke();
+      // city markers
+      ctx.fillStyle='#3a2a14';for(const h of HUBS){const p=P(h[0],h[1]);if(p[2]>.05){const q=sc(p);ctx.beginPath();ctx.arc(q[0],q[1],Math.max(1,R*.008),0,7);ctx.fill()}}
+      // lamp light from upper left, falling to shadow at the limb
+      const lg=ctx.createRadialGradient(cx-.38*R,cy-.42*R,.05*R,cx-.1*R,cy-.1*R,1.25*R);lg.addColorStop(0,'rgba(255,214,150,.42)');lg.addColorStop(.45,'rgba(255,200,130,0)');lg.addColorStop(1,'rgba(3,8,16,.82)');
+      ctx.fillStyle=lg;ctx.fillRect(cx-R,cy-R,2*R,2*R);ctx.restore();
+      ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.strokeStyle='rgba(20,12,4,.8)';ctx.lineWidth=Math.max(1.5,R*.01);ctx.stroke();
+      const rg=ctx.createLinearGradient(cx-R,cy-R,cx-R*.3,cy+R);rg.addColorStop(0,'#e0b866');rg.addColorStop(1,'#5a4019');
+      ctx.beginPath();ctx.arc(cx,cy,R*1.07,Math.PI*.55,Math.PI*1.45);ctx.strokeStyle=rg;ctx.lineWidth=Math.max(2,R*.045);ctx.stroke();
+      // glowing marker on the selected country
+      if(mk>0){const p=P(LON,LAT);if(p[2]>0){const q=sc(p),k=(Math.sin(now/260)+1)/2,r=R*(.05+.025*k);
+        const g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r*2.6);g.addColorStop(0,`rgba(255,214,120,${.9*mk})`);g.addColorStop(1,'rgba(255,170,60,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],r*2.6,0,7);ctx.fill();
+        ctx.strokeStyle=`rgba(255,236,170,${mk})`;ctx.lineWidth=Math.max(1.5,R*.012);ctx.beginPath();ctx.arc(q[0],q[1],r,0,7);ctx.stroke();
+        ctx.fillStyle='#c0392b';ctx.beginPath();ctx.arc(q[0],q[1],Math.max(2,R*.014),0,7);ctx.fill()}}
+    }
+    function loop(now){
+      if(done)return;
+      if(!t0)t0=now;
+      const t=now-t0+off,u=cl((t-T0)/SP),z=cl((t-tZS)/ZM),ez=z<.5?4*z*z*z:1-Math.pow(2-2*z,3)/2,ss=cl(u/.14);
+      vL=LON+900*(1-(1-Math.pow(1-u,2.6))*(ss*ss*(3-2*ss)));   // slow start, long spin, gradual stop on the real longitude
+      vT=22+(LAT-22)*ez;                                        // camera tilts down onto the country's latitude
+      R=Math.min(W*.3,H*.25)*Math.pow(7,ez);cx=W/2;cy=H/2;     // push in towards the marker, now at the globe centre
+      bg.style.transform=`scale(${1+.35*ez})`;
+      draw(now,cl((t-tSE)/600));
+      if(t>=tZE&&!lett){lett=true;A.classList.add('letter')}
+      if(t>=tEX){leave();return}
+      raf=requestAnimationFrame(loop);
+    }
+    function skip(){if(!t0)return;const t=performance.now()-t0+off;if(t<tZE)off+=tZE-t+1;else if(t>tZE+700)leave()}
+    function key(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();skip()}}
+    function leave(){if(done)return;done=true;A.classList.add('leave');A.classList.remove('on');setTimeout(cleanup,950)}
+    function cleanup(){cancelAnimationFrame(raf);clearTimeout(fail);window.removeEventListener('resize',fit);document.removeEventListener('keydown',key);A.removeEventListener('click',skip);A.classList.remove('active','on','leave','letter');A.setAttribute('aria-hidden','true');bg.style.transform=''}
+    A.setAttribute('aria-hidden','false');A.classList.add('active');fit();void A.offsetWidth;A.classList.add('on');hideW();
+    window.addEventListener('resize',fit);document.addEventListener('keydown',key);A.addEventListener('click',skip);
+    fail=setTimeout(leave,tEX+6000);raf=requestAnimationFrame(loop);
+  }
+  try{run()}catch(e){console.error(e);A.classList.remove('active','on');hideW()}
 };
 function bootWardle(){
   const LHTML=LAND.map(poly).join('');
