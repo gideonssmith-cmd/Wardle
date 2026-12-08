@@ -31,9 +31,20 @@ html.results-mode #ui .stat strong{display:block;font-size:clamp(22px,4vw,32px);
 html.results-mode #ui .stat span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
 html.results-mode #ui .result-meta{text-align:center;color:var(--mut);font-size:11px;margin:10px 0}
 html.results-mode #ui .result-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;font-size:12px;margin:12px 0}
-#gain-flash{position:absolute;z-index:8;left:50%;top:42%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;color:var(--paper);text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.35);animation:gainPop 1.45s cubic-bezier(.16,.8,.25,1) forwards;white-space:nowrap}
-#gain-flash strong{display:block;font-size:clamp(48px,10vw,100px);line-height:1;font-weight:900;letter-spacing:-.06em}
-#gain-flash span{display:block;font-size:clamp(11px,1.8vw,16px);font-weight:bold;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+/* After an answer, retain the intelligence readout in a compact map-side panel */
+html.answer-feedback #ui{left:8px;right:auto;top:auto;bottom:8px;width:min(360px,calc(100% - 16px));max-height:34%;padding:7px 10px;background:color-mix(in srgb,var(--paper) 94%,transparent);font-size:11px;box-shadow:2px 2px 0 rgba(0,0,0,.32)}
+html.answer-feedback #ui .hd{font-size:10px;margin-bottom:2px}
+html.answer-feedback #ui .sc{font-size:16px;margin:1px 0}
+html.answer-feedback #ui .mt{font-size:10px;margin-top:2px}
+html.answer-feedback #ui .row{margin-top:5px}
+html.answer-feedback #ui button{min-height:28px;padding:3px 8px;font-size:10px}
+html.answer-feedback #ui.answer-top{top:8px;bottom:auto}
+html.answer-feedback #ui.answer-right{left:auto;right:8px}
+@media(max-width:520px){html.answer-feedback #ui{width:min(310px,calc(100% - 16px));max-height:32%;padding:6px 8px}}
+
+#gain-flash{position:absolute;z-index:12;left:50%;top:42%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;color:#fff7df;background:rgba(35,31,24,.88);border:3px solid #f0d89b;outline:2px solid rgba(35,31,24,.75);padding:clamp(14px,2.8vw,26px) clamp(24px,5vw,54px);box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 100vmax rgba(0,0,0,.08);text-shadow:0 3px 0 rgba(0,0,0,.55);animation:gainPop 1.8s cubic-bezier(.16,.8,.25,1) forwards;white-space:nowrap;min-width:min(78vw,420px)}
+#gain-flash strong{display:block;font-size:clamp(72px,15vw,148px);line-height:.95;font-weight:900;letter-spacing:-.07em;color:#ffe18a}
+#gain-flash span{display:block;font-size:clamp(12px,2vw,18px);font-weight:bold;letter-spacing:.2em;text-transform:uppercase;margin-top:12px;color:#fff7df}
 @keyframes gainPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.55)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-68%) scale(.94)}}
 @media(max-width:520px){html.question-active #ui{width:calc(100% - 18px);max-height:82%;padding:16px}html.results-mode #ui .result-stats{gap:6px}html.results-mode #ui .stat{padding:10px 6px}}
 /* When iOS/iPadOS software keyboard is open, pin UI cleanly into the visible viewport above keyboard and keep top of map visible */
@@ -1225,14 +1236,38 @@ $('ui').innerHTML=`<div class="hd">NEW LAUNCH</div><div class="g"><label>Assigne
 $('y').oninput=e=>{F.y=DECADES[+e.target.value];F.wi=0;refresh()};
 $('sw').onchange=e=>{F.wi=+e.target.value;refresh()};
 $('nh').onclick=()=>{F.a=null;refresh()};
-$('go').onclick=()=>{mode='play';S={q:selectMainQuestions(F.y),i:0,t:0,res:[],b:[],w:W(F.o,F.y),lp:null,br:0,r1:0,kills:0};step()};
+$('go').onclick=()=>{playSfx('launch');document.documentElement.classList.remove('answer-feedback','answer-top','answer-right');mode='play';S={q:selectMainQuestions(F.y),i:0,t:0,res:[],b:[],w:W(F.o,F.y),lp:null,br:0,r1:0,kills:0};step()};
 refresh()}
 
 let activeConfirm=null;
-function showPointsGain(points,label,detail=''){const old=$('gain-flash');if(old)old.remove();const el=document.createElement('div');el.id='gain-flash';el.innerHTML=`<strong>+${mid(points)}</strong><span>${E(label)}${detail?` · ${E(detail)}`:''}</span>`;$('stage').appendChild(el);setTimeout(()=>{if(el.isConnected)el.remove()},1550)}
-function quiz(p,hd,lab,cb){clearInterval(T);activeConfirm=null;document.documentElement.classList.add('question-active');document.documentElement.classList.remove('results-mode');
+let sfxContext=null,sfxEnabled=true;
+function playSfx(kind){
+  if(!sfxEnabled)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!sfxContext)sfxContext=new AC();
+    if(sfxContext.state==='suspended')sfxContext.resume();
+    const ctx=sfxContext,now=ctx.currentTime;
+    const notes=kind==='launch'?[{f:150,t:0,d:.18,v:.12},{f:260,t:.12,d:.22,v:.10}]:kind==='answer'?[{f:520,t:0,d:.10,v:.09},{f:780,t:.09,d:.16,v:.10}]:kind==='impact'?[{f:110,t:0,d:.34,v:.18},{f:65,t:.12,d:.42,v:.15}]:[{f:660,t:0,d:.12,v:.08},{f:990,t:.1,d:.18,v:.09}];
+    notes.forEach(n=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='impact'?'sawtooth':'triangle';o.frequency.setValueAtTime(n.f,now+n.t);if(kind==='impact')o.frequency.exponentialRampToValueAtTime(Math.max(35,n.f*.48),now+n.t+n.d);g.gain.setValueAtTime(.0001,now+n.t);g.gain.exponentialRampToValueAtTime(n.v,now+n.t+.018);g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);o.connect(g);g.connect(ctx.destination);o.start(now+n.t);o.stop(now+n.t+n.d+.03)});
+  }catch(_){/* Audio is optional; gameplay must continue if unavailable. */}
+}
+function placeAnswerPanel(anchorPoints){
+  const ui=$('ui'),stage=$('stage');if(!ui||!stage)return;
+  const w=stage.clientWidth,h=stage.clientHeight,panelW=Math.min(360,w-16),panelH=Math.min(190,h*.34),pad=8;
+  const pts=(anchorPoints||[]).filter(Boolean).map(([x,y])=>[x/1000*w,y/500*h]);
+  const choices=[{top:false,right:false},{top:false,right:true},{top:true,right:false},{top:true,right:true}];
+  let best=choices[0],bestScore=-1;
+  for(const c of choices){const x=c.right?w-pad-panelW:pad,y=c.top?pad:h-pad-panelH;let score=Infinity;
+    for(const [px,py] of pts){const dx=Math.max(x-px,0,px-(x+panelW)),dy=Math.max(y-py,0,py-(y+panelH));score=Math.min(score,Math.hypot(dx,dy));}
+    if(!pts.length)score=0;if(score>bestScore){bestScore=score;best=c}}
+  ui.classList.toggle('answer-top',best.top);ui.classList.toggle('answer-right',best.right);
+  document.documentElement.classList.add('answer-feedback');
+}
+function showPointsGain(points,label,detail=''){playSfx('points');const old=$('gain-flash');if(old)old.remove();const el=document.createElement('div');el.id='gain-flash';el.innerHTML=`<strong>+${mid(points)}</strong><span>${E(label)}${detail?` · ${E(detail)}`:''}</span>`;$('stage').appendChild(el);setTimeout(()=>{if(el.isConnected)el.remove()},1850)}
+function quiz(p,hd,lab,cb){clearInterval(T);activeConfirm=null;document.documentElement.classList.remove('answer-feedback','answer-top','answer-right');document.documentElement.classList.add('question-active');document.documentElement.classList.remove('results-mode');
 $('ui').innerHTML=`<div class="hd">${hd}</div><p class="q">${E(p.q)}</p><div class="bar"><i id="b" style="width:100%"></i></div><div class="row"><input type="text" id="in" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Answer" style="flex:1"><button id="s" type="button">${lab}</button><span id="tm" class="mt"></span></div><div id="dym" style="display:none;margin-top:6px;padding:6px 8px;border:1px dashed var(--ac);background:rgba(140,47,47,.08)"><span id="dymt" style="font-size:12px"></span> <button id="dymy" type="button" style="margin-left:6px;padding:2px 7px;background:var(--ac);color:var(--paper);border-color:var(--ink)">Yes, fire</button></div><p class="mt" id="msg">&nbsp;</p>`;
-const inp=$('in'),end=Date.now()+25000,go=m=>{activeSubmit=null;activeConfirm=null;clearInterval(T);document.documentElement.classList.remove('question-active');cb(m)};
+const inp=$('in'),end=Date.now()+25000,go=m=>{activeSubmit=null;activeConfirm=null;clearInterval(T);playSfx('answer');document.documentElement.classList.remove('question-active');cb(m)};
 try{inp.focus()}catch(_){}
 const sub=()=>{
   const el=$('in')||inp;
@@ -1280,8 +1315,8 @@ if($('ui'))$('ui').addEventListener('click',e=>{
 });
 
 function step(){clearZoomTimer();quiz(S.q[S.i],`${S.i+1}/7 · ${S.w.n} · ${mid(S.t*R)} km`,'Fire',m=>{const d=m?m.d:0,km=Math.round(Math.min(1,d/800)*R/7),tr=m?tier(d):null;const diff=S.q[S.i].diff,mult=difficultyMultiplier(diff),pts=m?Math.round(d*mult):0;S.res.push({q:S.q[S.i].q,n:m&&m.n,km,d,tr,diff,mult,pts});showPointsGain(pts,'QUESTION POINTS',`D${diff} ×${mult.toFixed(2)}`);
-$('ui').innerHTML=`<div class="hd">${S.i+1}/7</div><p class="sc">+${mid(km)} km</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><div class="row"><button id="n" type="button" disabled>Flying…</button></div>`;
-const t0=S.t;S.t=Math.min(1,t0+km/R);
+$('ui').innerHTML=`<div class="hd">${S.i+1}/7 · INTELLIGENCE ASSESSMENT</div><p class="sc">+${mid(km)} km · +${mid(pts)} pts</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><p class="mt">${tr?`RARITY: <b>T${tr.rk} · ${E(tr.nm)}</b> · Base ${mid(d)} pts`: 'RARITY: —'} · DIFFICULTY: <b>D${diff} ×${mult.toFixed(2)}</b></p><div class="row"><button id="n" type="button" disabled>Flying…</button></div>`;
+const t0=S.t;S.t=Math.min(1,t0+km/R);placeAnswerPanel([pp(...C.find(c=>c[0]===F.o).slice(1)),pt(S.t,0)]);
 const zoomedFlight=Boolean(m)&&km>0;
 anim(t0,S.t,zoomedFlight?3400:300,(t,k)=>{
   const curKm=(t0+(S.t-t0)*k)*R;
@@ -1317,7 +1352,7 @@ anim(1,S.landZoom,1800,z=>setMap1Zoom(lp,z),()=>{
   $('bn').onclick=()=>{setMap1Zoom(lp,S.landZoom);bstep()};
 })})}
 
-function bstep(){clearZoomTimer();if(S.lp&&S.landZoom)setMap1Zoom(S.lp,S.landZoom);const p=S.bq[S.bi];quiz(p,`BONUS ${S.bi+1}/2 · ${F.tg} · ${S.bw}`,'Detonate',m=>{const d=m?m.d:0,tr=m?tier(d):null;showPointsGain(d,'BONUS POINTS','TARGET INTELLIGENCE');
+function bstep(){clearZoomTimer();if(S.lp&&S.landZoom)setMap1Zoom(S.lp,S.landZoom);const p=S.bq[S.bi];quiz(p,`BONUS ${S.bi+1}/2 · ${F.tg} · ${S.bw}`,'Detonate',m=>{const d=m?m.d:0,tr=m?tier(d):null;playSfx('impact');showPointsGain(d,'BONUS POINTS','TARGET INTELLIGENCE');
 const addR=d?Math.round(45+Math.pow(d/1000,1.35)*1155):0;
 const prevR=S.br,prevKills=S.kills;
 if(S.bi===0)S.r1=addR;
@@ -1340,9 +1375,9 @@ anim(prevR,S.br,addR?1600:250,(r,k)=>{
   renderBlast(S.lp,S.br,S.bi===1?S.r1:0,addR>0,false);
 });
 const seaNote=overSea?` · <i>Detonation over sea (${Math.round(imp.seaRatio*100)}% water) — casualties heavily attenuated</i>`:'';
-$('ui').innerHTML=`<div class="hd">BONUS ${S.bi+1}/2 · DETONATION</div><p class="sc">+${d} pts · ${addR?`+${mid(addR)} km blast`:'dud'}</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><p class="mt">Blast radius: <b>${mid(S.br)} km</b> · Est. kills: <b>~${mid(S.kills)}</b>${S.bi===1&&addKills?` (+~${mid(addKills)})`:''}${seaNote}</p><div class="row"><button id="n" type="button">${S.bi<1?'Next':'Result'}</button></div>`;$('n').onclick=()=>{clearZoomTimer();renderBlast(S.lp,S.br,S.bi===1?S.r1:0,false,false);S.bi++;S.bi<2?bstep():fin()}})}
+$('ui').innerHTML=`<div class="hd">BONUS ${S.bi+1}/2 · DETONATION</div><p class="sc">+${d} pts · ${addR?`+${mid(addR)} km blast`:'dud'}</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><p class="mt">${tr?`RARITY: <b>T${tr.rk} · ${E(tr.nm)}</b> · `:'RARITY: — · '}Blast radius: <b>${mid(S.br)} km</b> · Est. kills: <b>~${mid(S.kills)}</b>${S.bi===1&&addKills?` (+~${mid(addKills)})`:''}${seaNote}</p><div class="row"><button id="n" type="button">${S.bi<1?'Next':'Result'}</button></div>`;placeAnswerPanel([S.lp]);$('n').onclick=()=>{clearZoomTimer();renderBlast(S.lp,S.br,S.bi===1?S.r1:0,false,false);S.bi++;S.bi<2?bstep():fin()}})}
 
-function fin(){clearZoomTimer();setZoomView(false);setMap1Zoom(null,1);document.documentElement.classList.remove('question-active');document.documentElement.classList.add('results-mode');const km=Math.round(S.t*R),bp=S.b.reduce((s,r)=>s+r.pts,0),mainPts=S.res.reduce((s,r)=>s+r.pts,0),difficultyBonus=S.res.reduce((s,r)=>s+Math.max(0,r.pts-r.d),0),impact=Math.round(1000*Math.log10(1+Math.max(0,S.kills))/Math.log10(1+1800000000)),finalScore=km+mainPts+bp+impact;
+function fin(){clearZoomTimer();setZoomView(false);setMap1Zoom(null,1);document.documentElement.classList.remove('question-active','answer-feedback','answer-top','answer-right');document.documentElement.classList.add('results-mode');const km=Math.round(S.t*R),bp=S.b.reduce((s,r)=>s+r.pts,0),mainPts=S.res.reduce((s,r)=>s+r.pts,0),difficultyBonus=S.res.reduce((s,r)=>s+Math.max(0,r.pts-r.d),0),impact=Math.round(1000*Math.log10(1+Math.max(0,S.kills))/Math.log10(1+1800000000)),finalScore=km+mainPts+bp+impact;
 $('ui').innerHTML=`<div class="result-title">MISSION COMPLETE</div><div class="result-score">${mid(finalScore)}</div><div class="result-sub">TOTAL POINTS</div><div class="result-stats"><div class="stat"><strong>~${mid(S.kills)}</strong><span>Estimated deaths</span></div><div class="stat"><strong>${mid(S.br)} km</strong><span>Final blast radius</span></div><div class="stat"><strong>${mid(km)} km</strong><span>Flight distance</span></div><div class="stat"><strong>+${mid(difficultyBonus)}</strong><span>Difficulty bonus included</span></div></div><div class="result-meta">${E(S.w.n)} · ${F.o} · ${decLabel(getDecade(F.y))} · Landing near ${E(F.tg)}</div><div class="result-breakdown"><span>Flight <b>${mid(km)}</b></span><span>Main questions <b>${mid(mainPts)}</b></span><span>Bonus questions <b>${mid(bp)}</b></span><span>Impact <b>${mid(impact)}</b></span></div><p class="mt" style="text-align:center;font-size:10px">Difficulty bonus is already included in Main questions; it is not added twice.</p><details><summary>Answers &amp; difficulty breakdown</summary>${[...S.res.map(r=>[r.q,r.n,`${r.km} km${r.tr?` · T${r.tr.rk} ${r.tr.nm} (${r.d})`:''} · D${r.diff} (×${r.mult.toFixed(2)}) · Base ${mid(r.d)} + ${mid(Math.max(0,r.pts-r.d))} difficulty bonus = ${mid(r.pts)} pts`]),...S.b.map(r=>[r.q,r.n,r.pts+' pts'+(r.tr?` · +${mid(r.addR)} km · ~${mid(r.addKills)} kills${r.overSea?' (sea)':''}`:'')])].map(r=>`<div class="dp"><span>${E(r[0])}<br><span class="mt">${r[1]?E(r[1]):'no answer'}</span></span><b>${r[2]}</b></div>`).join('')}</details><div class="row" style="justify-content:center;margin-top:16px"><button id="h" type="button">New launch</button></div>`;$('h').onclick=()=>{document.documentElement.classList.remove('results-mode');S=null;setup()}}
 
 try{if(window.self!==window.top)document.documentElement.classList.add('embed')}catch(_){document.documentElement.classList.add('embed')}
