@@ -10,13 +10,38 @@ html,body{height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:non
 #map,#map2{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.12);transform-origin:center 42%;transition:height .18s ease,transform .18s ease}
 html.kb-open #map,html.kb-open #map2{transform:none}
 #tt{position:absolute;top:8px;left:10px;font-size:11px;letter-spacing:.14em;color:var(--mut);z-index:2;pointer-events:none}
-#ui{position:absolute;left:8px;right:8px;bottom:8px;max-height:74%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);opacity:.96;border:1px solid var(--ln);padding:8px 12px;box-shadow:2px 2px 0 rgba(0,0,0,.25);z-index:3}
+#ui{position:absolute;left:8px;right:8px;bottom:8px;max-height:74%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);opacity:.96;border:1px solid var(--ln);padding:8px 12px;box-shadow:2px 2px 0 rgba(0,0,0,.25);z-index:3;transition:left .32s ease,right .32s ease,top .32s ease,bottom .32s ease,width .32s ease,max-height .32s ease,opacity .32s ease,transform .32s ease}
 @media (min-width:680px){#ui{right:auto;width:360px}}
+/* Expanded, translucent question panel while the player is answering */
+html.question-active #ui{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(760px,calc(100% - 28px));max-height:min(78%,680px);padding:clamp(18px,3vw,30px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 12px 48px rgba(0,0,0,.28);border:2px solid var(--ln)}
+html.question-active #ui .hd{font-size:12px;margin-bottom:12px}
+html.question-active #ui .q{font-size:clamp(22px,3.6vw,36px);line-height:1.2;margin:8px 0 18px}
+html.question-active #ui input[type=text]{font-size:clamp(18px,2.2vw,24px);padding:10px 2px}
+html.question-active #ui button{font-size:14px;min-height:44px;padding:8px 18px}
+html.question-active #ui .row{gap:12px;margin-top:14px}
+html.question-active #ui .bar{height:5px;margin:12px 0}
+html.question-active #ui .mt{font-size:13px}
+html.results-mode #ui{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(760px,calc(100% - 24px));max-height:92%;padding:clamp(16px,3vw,28px);box-shadow:0 12px 40px rgba(0,0,0,.24)}
+html.results-mode #ui .result-title{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--mut)}
+html.results-mode #ui .result-score{text-align:center;font-size:clamp(48px,9vw,76px);font-weight:bold;line-height:1.05;margin:8px 0 2px;color:var(--ac)}
+html.results-mode #ui .result-sub{text-align:center;font-size:13px;color:var(--mut);margin:0 0 18px}
+html.results-mode #ui .result-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+html.results-mode #ui .stat{border:1px solid var(--bd);padding:12px 10px;text-align:center;background:rgba(140,127,95,.08)}
+html.results-mode #ui .stat strong{display:block;font-size:clamp(22px,4vw,32px);line-height:1.15;color:var(--ac)}
+html.results-mode #ui .stat span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+html.results-mode #ui .result-meta{text-align:center;color:var(--mut);font-size:11px;margin:10px 0}
+html.results-mode #ui .result-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;font-size:12px;margin:12px 0}
+#gain-flash{position:absolute;z-index:8;left:50%;top:42%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;color:var(--paper);text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.35);animation:gainPop 1.45s cubic-bezier(.16,.8,.25,1) forwards;white-space:nowrap}
+#gain-flash strong{display:block;font-size:clamp(48px,10vw,100px);line-height:1;font-weight:900;letter-spacing:-.06em}
+#gain-flash span{display:block;font-size:clamp(11px,1.8vw,16px);font-weight:bold;letter-spacing:.2em;text-transform:uppercase;margin-top:8px}
+@keyframes gainPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.55)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-68%) scale(.94)}}
+@media(max-width:520px){html.question-active #ui{width:calc(100% - 18px);max-height:82%;padding:16px}html.results-mode #ui .result-stats{gap:6px}html.results-mode #ui .stat{padding:10px 6px}}
 /* When iOS/iPadOS software keyboard is open, pin UI cleanly into the visible viewport above keyboard and keep top of map visible */
 html.kb-open #app{padding-top:4px;padding-bottom:4px}
 html.kb-open #map,html.kb-open #map2{height:44%}
 html.kb-open #ui{left:6px;right:6px;bottom:6px;width:auto;max-height:56%;padding:6px 10px}
 html.kb-open #ui .mt{margin-top:3px;font-size:11px}
+html.kb-open.question-active #ui{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:calc(100% - 16px);max-height:48%;padding:12px;background:color-mix(in srgb,var(--paper) 94%,transparent)}
 .hd{font-size:11px;letter-spacing:.12em;color:var(--mut);margin-bottom:3px}.q{margin:2px 0 6px;font-weight:bold}
 .row{display:flex;gap:8px;align-items:center;margin-top:6px}.mt{color:var(--mut);margin:5px 0 0;font-size:12px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
@@ -1195,7 +1220,7 @@ function renderBlast(lp,rKm,r1Km=0,pulse=false,zoomDet=false){
   }
 }
 
-function setup(){clearZoomTimer();activeSubmit=null;mode='setup';F.o=C[Math.floor(Math.random()*C.length)][0];F.wi=0;F.a=null;F.tg=null;$('fx').innerHTML='';if($('fx2'))$('fx2').innerHTML='';setZoomView(false);setMap1Zoom(null,1);
+function setup(){clearZoomTimer();activeSubmit=null;document.documentElement.classList.remove('question-active','results-mode');mode='setup';F.o=C[Math.floor(Math.random()*C.length)][0];F.wi=0;F.a=null;F.tg=null;$('fx').innerHTML='';if($('fx2'))$('fx2').innerHTML='';setZoomView(false);setMap1Zoom(null,1);
 $('ui').innerHTML=`<div class="hd">NEW LAUNCH</div><div class="g"><label>Assigned Origin<div id="so" style="font-weight:bold;color:var(--ink);padding:3px 0;border-bottom:1px solid var(--bd)">${F.o}</div></label><label>Decade: <span id="yl"></span><input type="range" id="y" min="0" max="${DECADES.length-1}" step="1"></label></div><div style="margin-top:6px"><label>Projectile<select id="sw"></select></label></div><div class="row"><button id="go" type="button">Launch</button><button id="nh" type="button">New heading</button></div><p class="mt">Assigned origin country is fixed. Pick decade, projectile &amp; heading; deeper War Studies cuts fly further, then expand blast radius &amp; casualties.</p>`;
 $('y').oninput=e=>{F.y=DECADES[+e.target.value];F.wi=0;refresh()};
 $('sw').onchange=e=>{F.wi=+e.target.value;refresh()};
@@ -1204,9 +1229,10 @@ $('go').onclick=()=>{mode='play';S={q:selectMainQuestions(F.y),i:0,t:0,res:[],b:
 refresh()}
 
 let activeConfirm=null;
-function quiz(p,hd,lab,cb){clearInterval(T);activeConfirm=null;
+function showPointsGain(points,label,detail=''){const old=$('gain-flash');if(old)old.remove();const el=document.createElement('div');el.id='gain-flash';el.innerHTML=`<strong>+${mid(points)}</strong><span>${E(label)}${detail?` · ${E(detail)}`:''}</span>`;$('stage').appendChild(el);setTimeout(()=>{if(el.isConnected)el.remove()},1550)}
+function quiz(p,hd,lab,cb){clearInterval(T);activeConfirm=null;document.documentElement.classList.add('question-active');document.documentElement.classList.remove('results-mode');
 $('ui').innerHTML=`<div class="hd">${hd}</div><p class="q">${E(p.q)}</p><div class="bar"><i id="b" style="width:100%"></i></div><div class="row"><input type="text" id="in" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Answer" style="flex:1"><button id="s" type="button">${lab}</button><span id="tm" class="mt"></span></div><div id="dym" style="display:none;margin-top:6px;padding:6px 8px;border:1px dashed var(--ac);background:rgba(140,47,47,.08)"><span id="dymt" style="font-size:12px"></span> <button id="dymy" type="button" style="margin-left:6px;padding:2px 7px;background:var(--ac);color:var(--paper);border-color:var(--ink)">Yes, fire</button></div><p class="mt" id="msg">&nbsp;</p>`;
-const inp=$('in'),end=Date.now()+25000,go=m=>{activeSubmit=null;activeConfirm=null;clearInterval(T);cb(m)};
+const inp=$('in'),end=Date.now()+25000,go=m=>{activeSubmit=null;activeConfirm=null;clearInterval(T);document.documentElement.classList.remove('question-active');cb(m)};
 try{inp.focus()}catch(_){}
 const sub=()=>{
   const el=$('in')||inp;
@@ -1253,7 +1279,7 @@ if($('ui'))$('ui').addEventListener('click',e=>{
   if(btn&&typeof activeSubmit==='function')activeSubmit();
 });
 
-function step(){clearZoomTimer();quiz(S.q[S.i],`${S.i+1}/7 · ${S.w.n} · ${mid(S.t*R)} km`,'Fire',m=>{const d=m?m.d:0,km=Math.round(Math.min(1,d/800)*R/7),tr=m?tier(d):null;const diff=S.q[S.i].diff,mult=difficultyMultiplier(diff),pts=m?Math.round(d*mult):0;S.res.push({q:S.q[S.i].q,n:m&&m.n,km,d,tr,diff,mult,pts});
+function step(){clearZoomTimer();quiz(S.q[S.i],`${S.i+1}/7 · ${S.w.n} · ${mid(S.t*R)} km`,'Fire',m=>{const d=m?m.d:0,km=Math.round(Math.min(1,d/800)*R/7),tr=m?tier(d):null;const diff=S.q[S.i].diff,mult=difficultyMultiplier(diff),pts=m?Math.round(d*mult):0;S.res.push({q:S.q[S.i].q,n:m&&m.n,km,d,tr,diff,mult,pts});showPointsGain(pts,'QUESTION POINTS',`D${diff} ×${mult.toFixed(2)}`);
 $('ui').innerHTML=`<div class="hd">${S.i+1}/7</div><p class="sc">+${mid(km)} km</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><div class="row"><button id="n" type="button" disabled>Flying…</button></div>`;
 const t0=S.t;S.t=Math.min(1,t0+km/R);
 const zoomedFlight=Boolean(m)&&km>0;
@@ -1291,7 +1317,7 @@ anim(1,S.landZoom,1800,z=>setMap1Zoom(lp,z),()=>{
   $('bn').onclick=()=>{setMap1Zoom(lp,S.landZoom);bstep()};
 })})}
 
-function bstep(){clearZoomTimer();if(S.lp&&S.landZoom)setMap1Zoom(S.lp,S.landZoom);const p=S.bq[S.bi];quiz(p,`BONUS ${S.bi+1}/2 · ${F.tg} · ${S.bw}`,'Detonate',m=>{const d=m?m.d:0,tr=m?tier(d):null;
+function bstep(){clearZoomTimer();if(S.lp&&S.landZoom)setMap1Zoom(S.lp,S.landZoom);const p=S.bq[S.bi];quiz(p,`BONUS ${S.bi+1}/2 · ${F.tg} · ${S.bw}`,'Detonate',m=>{const d=m?m.d:0,tr=m?tier(d):null;showPointsGain(d,'BONUS POINTS','TARGET INTELLIGENCE');
 const addR=d?Math.round(45+Math.pow(d/1000,1.35)*1155):0;
 const prevR=S.br,prevKills=S.kills;
 if(S.bi===0)S.r1=addR;
@@ -1316,8 +1342,8 @@ anim(prevR,S.br,addR?1600:250,(r,k)=>{
 const seaNote=overSea?` · <i>Detonation over sea (${Math.round(imp.seaRatio*100)}% water) — casualties heavily attenuated</i>`:'';
 $('ui').innerHTML=`<div class="hd">BONUS ${S.bi+1}/2 · DETONATION</div><p class="sc">+${d} pts · ${addR?`+${mid(addR)} km blast`:'dud'}</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><p class="mt">Blast radius: <b>${mid(S.br)} km</b> · Est. kills: <b>~${mid(S.kills)}</b>${S.bi===1&&addKills?` (+~${mid(addKills)})`:''}${seaNote}</p><div class="row"><button id="n" type="button">${S.bi<1?'Next':'Result'}</button></div>`;$('n').onclick=()=>{clearZoomTimer();renderBlast(S.lp,S.br,S.bi===1?S.r1:0,false,false);S.bi++;S.bi<2?bstep():fin()}})}
 
-function fin(){clearZoomTimer();setZoomView(false);setMap1Zoom(null,1);const km=Math.round(S.t*R),bp=S.b.reduce((s,r)=>s+r.pts,0),mainPts=S.res.reduce((s,r)=>s+r.pts,0),difficultyBonus=S.res.reduce((s,r)=>s+Math.max(0,r.pts-r.d),0),impact=Math.round(1000*Math.log10(1+Math.max(0,S.kills))/Math.log10(1+1800000000)),finalScore=km+mainPts+bp+impact;
-$('ui').innerHTML=`<div class="hd">RESULT</div><p class="sc"><b>${mid(finalScore)}</b> points</p><div style="margin:8px 0;padding:8px 10px;border:1.5px solid var(--ac);background:rgba(140,47,47,.1)"><div style="font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase">Estimated Death Toll</div><div style="font-size:22px;font-weight:bold;color:var(--ac);line-height:1.2;margin-top:2px">~${mid(S.kills)}</div></div><p>${mid(km)} km flown (${E(S.w.n)}, from ${F.o} · ${decLabel(getDecade(F.y))}), landing near ${F.tg}.</p><p>Flight: <b>${mid(km)}</b> · Main questions: <b>${mid(mainPts)}</b> · Bonus: <b>${mid(bp)}</b> · Impact: <b>${mid(impact)}</b></p><p style="margin-top:-6px;font-size:12px;color:var(--mut)">Difficulty bonus: <b>+${mid(difficultyBonus)}</b> (already included in Main questions)</p><p>Final blast radius: <b>${mid(S.br)} km</b></p><details><summary>Answers &amp; difficulty breakdown</summary>${[...S.res.map(r=>[r.q,r.n,`${r.km} km${r.tr?` · T${r.tr.rk} ${r.tr.nm} (${r.d})`:''} · D${r.diff} (×${r.mult.toFixed(2)}) · Base ${mid(r.d)} + ${mid(Math.max(0,r.pts-r.d))} difficulty bonus = ${mid(r.pts)} pts`]),...S.b.map(r=>[r.q,r.n,r.pts+' pts'+(r.tr?` · +${mid(r.addR)} km · ~${mid(r.addKills)} kills${r.overSea?' (sea)':''}`:'')])].map(r=>`<div class="dp"><span>${E(r[0])}<br><span class="mt">${r[1]?E(r[1]):'no answer'}</span></span><b>${r[2]}</b></div>`).join('')}</details><div class="row"><button id="h" type="button">New launch</button></div>`;$('h').onclick=()=>{S=null;setup()}}
+function fin(){clearZoomTimer();setZoomView(false);setMap1Zoom(null,1);document.documentElement.classList.remove('question-active');document.documentElement.classList.add('results-mode');const km=Math.round(S.t*R),bp=S.b.reduce((s,r)=>s+r.pts,0),mainPts=S.res.reduce((s,r)=>s+r.pts,0),difficultyBonus=S.res.reduce((s,r)=>s+Math.max(0,r.pts-r.d),0),impact=Math.round(1000*Math.log10(1+Math.max(0,S.kills))/Math.log10(1+1800000000)),finalScore=km+mainPts+bp+impact;
+$('ui').innerHTML=`<div class="result-title">MISSION COMPLETE</div><div class="result-score">${mid(finalScore)}</div><div class="result-sub">TOTAL POINTS</div><div class="result-stats"><div class="stat"><strong>~${mid(S.kills)}</strong><span>Estimated deaths</span></div><div class="stat"><strong>${mid(S.br)} km</strong><span>Final blast radius</span></div><div class="stat"><strong>${mid(km)} km</strong><span>Flight distance</span></div><div class="stat"><strong>+${mid(difficultyBonus)}</strong><span>Difficulty bonus included</span></div></div><div class="result-meta">${E(S.w.n)} · ${F.o} · ${decLabel(getDecade(F.y))} · Landing near ${E(F.tg)}</div><div class="result-breakdown"><span>Flight <b>${mid(km)}</b></span><span>Main questions <b>${mid(mainPts)}</b></span><span>Bonus questions <b>${mid(bp)}</b></span><span>Impact <b>${mid(impact)}</b></span></div><p class="mt" style="text-align:center;font-size:10px">Difficulty bonus is already included in Main questions; it is not added twice.</p><details><summary>Answers &amp; difficulty breakdown</summary>${[...S.res.map(r=>[r.q,r.n,`${r.km} km${r.tr?` · T${r.tr.rk} ${r.tr.nm} (${r.d})`:''} · D${r.diff} (×${r.mult.toFixed(2)}) · Base ${mid(r.d)} + ${mid(Math.max(0,r.pts-r.d))} difficulty bonus = ${mid(r.pts)} pts`]),...S.b.map(r=>[r.q,r.n,r.pts+' pts'+(r.tr?` · +${mid(r.addR)} km · ~${mid(r.addKills)} kills${r.overSea?' (sea)':''}`:'')])].map(r=>`<div class="dp"><span>${E(r[0])}<br><span class="mt">${r[1]?E(r[1]):'no answer'}</span></span><b>${r[2]}</b></div>`).join('')}</details><div class="row" style="justify-content:center;margin-top:16px"><button id="h" type="button">New launch</button></div>`;$('h').onclick=()=>{document.documentElement.classList.remove('results-mode');S=null;setup()}}
 
 try{if(window.self!==window.top)document.documentElement.classList.add('embed')}catch(_){document.documentElement.classList.add('embed')}
 (function setupViewportFit(){
