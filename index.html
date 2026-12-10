@@ -7,9 +7,9 @@
 html,body{height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:13px/1.45 "Courier New",Courier,monospace;-webkit-text-size-adjust:100%}
 #app{position:fixed;left:0;right:0;top:var(--vvt);height:var(--vvh);display:flex;align-items:center;justify-content:center;padding:calc(6px + env(safe-area-inset-top,0px)) calc(6px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(6px + env(safe-area-inset-left,0px))}
 #stage{position:relative;width:100%;height:100%;max-width:1380px;background:var(--sea);border:1px solid var(--ln);overflow:hidden;display:flex;flex-direction:column}
-#map,#map2{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.02);transform-origin:92% 42%;transition:height .18s ease,transform .18s ease}
+#map,#map2{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.02);transform-origin:92% 50%;transition:height .18s ease,transform .18s ease}
 html.kb-open #map,html.kb-open #map2{transform:none}
-#tt{position:absolute;top:8px;left:10px;font-size:11px;letter-spacing:.14em;color:var(--mut);z-index:2;pointer-events:none}
+#tt{position:absolute;top:24px;left:30px;font-size:11px;letter-spacing:.14em;color:#4a3a1c;z-index:2;pointer-events:none}
 #ui{position:absolute;left:8px;right:8px;bottom:8px;max-height:74%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);opacity:.96;border:1px solid var(--ln);padding:8px 12px;box-shadow:2px 2px 0 rgba(0,0,0,.25);z-index:3;transition:left .32s ease,right .32s ease,top .32s ease,bottom .32s ease,width .32s ease,max-height .32s ease,opacity .32s ease,transform .32s ease}
 @media (min-width:680px){#ui{right:auto;width:360px}}
 /* Expanded, translucent question panel while the player is answering */
@@ -46,9 +46,20 @@ html.answer-feedback #ui.answer-right{left:auto;right:8px}
 #gain-flash strong{display:block;font-size:clamp(72px,15vw,148px);line-height:.95;font-weight:900;letter-spacing:-.07em;color:#ffe18a}
 #gain-flash span{display:block;font-size:clamp(12px,2vw,18px);font-weight:bold;letter-spacing:.2em;text-transform:uppercase;margin-top:12px;color:#fff7df}
 html.score-phase #ui{display:none}
+html.setup-mode #ui{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(460px,92vw);max-height:86%;padding:clamp(16px,3vw,26px) clamp(18px,3.4vw,32px);background:rgba(35,31,24,.52);color:#fff7df;border:2px solid rgba(240,216,155,.5);box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:1}
+html.setup-mode #ui .hd{text-align:center;color:#ffe18a;font-size:clamp(14px,2.2vw,18px);letter-spacing:.26em;margin-bottom:12px}
+html.setup-mode #ui label{color:#fff7df}
+html.setup-mode #so{color:#ffe18a!important;border-bottom-color:rgba(240,216,155,.45)!important}
+html.setup-mode #ui select{background:rgba(239,230,207,.92);color:var(--ink)}
+html.setup-mode #ui .mt{color:rgba(255,247,223,.75)}
+html.setup-mode #ui .row{justify-content:center;margin-top:12px}
+html.setup-mode #ui button{background:var(--paper);color:var(--ink);border:2px solid var(--ink);min-height:40px;padding:6px 16px;font-weight:bold}
+html.setup-mode #ui button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+html.setup-mode #ui #go{background:#8c2f2f;color:#efe6cf}
+html.setup-mode #ui #go:hover:not(:disabled){background:var(--ink)}
 .mp-halo{fill:none;stroke:#eef3e8;stroke-opacity:.42;stroke-width:9;stroke-linejoin:round}
 .mp-tex{fill:url(#mpHatch);stroke:none;pointer-events:none}
-.mp-grid{fill:none;stroke:#4a3418;stroke-opacity:.3;stroke-width:1;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.mp-grid{display:none;fill:none;stroke:#4a3418;stroke-opacity:.3;stroke-width:1;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;pointer-events:none}
 #paper-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
 #paper-fx svg{width:100%;height:100%;display:block}
 #compass{position:absolute;right:14px;bottom:14px;width:clamp(58px,9vw,100px);opacity:.62;pointer-events:none;z-index:2}
@@ -144,14 +155,44 @@ html.country-reveal #ui .country-explain{font-size:clamp(14px,2vw,19px);line-hei
 .wmissile{display:inline-flex;align-items:flex-end;height:1.08em;width:.36em;margin:0 2px;transform:translateY(.03em)}
 .wmissile svg{width:100%;height:100%;overflow:visible}
 .wsub{font-size:11px;letter-spacing:.16em;color:#5a533e;text-transform:uppercase;margin:0 0 14px}
-#engage{display:inline-block;min-width:168px;min-height:46px;padding:11px 28px;background:#8c2f2f;color:#efe6cf;border:2px solid #2b2a26;border-radius:0;font:bold 16px/1 "Courier New",Courier,monospace;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #2b2a26;transition:transform .08s ease,background .15s ease,box-shadow .08s ease}
-#engage:hover{background:#2b2a26;color:#efe6cf}
-#engage:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2b2a26}
+#engage,#engage-daily{display:inline-block;min-width:168px;min-height:46px;padding:11px 28px;background:#8c2f2f;color:#efe6cf;border:2px solid #2b2a26;border-radius:0;font:bold 16px/1 "Courier New",Courier,monospace;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #2b2a26;transition:transform .08s ease,background .15s ease,box-shadow .08s ease}
+#engage:hover,#engage-daily:hover:not(:disabled){background:#2b2a26;color:#efe6cf}
+#engage:active,#engage-daily:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #2b2a26}
 @keyframes flamePulse{0%,100%{transform:scaleY(1);opacity:.95}50%{transform:scaleY(1.22);opacity:.75}}
 .mflame{transform-box:fill-box;transform-origin:top center;animation:flamePulse .45s infinite ease-in-out}
 html.embed #app{padding:0}
 html.embed #stage{max-width:none;border:0}
 
+/* welcome buttons */
+#wbtns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#engage{background:#efe6cf;color:#2b2a26}
+#engage:hover{background:#2b2a26;color:#efe6cf}
+#engage-daily:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+#wdaily-note{margin:14px 0 0;font:12px "Courier New",Courier,monospace;letter-spacing:.12em;color:#4a3a1c;text-align:center;text-transform:uppercase}
+/* score box extra line */
+#gain-flash em.mid{font-size:clamp(12px,1.9vw,15px);letter-spacing:.08em;margin-top:6px;opacity:.95}
+/* debrief: after-action report */
+html.results-mode #ui{background:linear-gradient(135deg,#f1e2b8,#dcc791);border:2px solid #8d7648;box-shadow:0 14px 44px rgba(0,0,0,.45),inset 0 0 60px rgba(120,80,20,.18);color:#2b2a26;opacity:1;width:min(640px,calc(100% - 20px));padding:clamp(18px,3.4vw,34px)}
+html.results-mode #ui .deb-head{text-align:center;font-weight:bold;font-size:clamp(14px,2.4vw,20px);letter-spacing:.2em;line-height:1.5}
+html.results-mode #ui .deb-head small{display:block;font-size:11px;letter-spacing:.2em;font-weight:normal}
+html.results-mode #ui .deb-rule{border:0;border-top:3px double #5a4a28;margin:10px 0}
+html.results-mode #ui .deb-stamp{display:table;margin:12px auto 2px;border:4px solid #a02828;color:#a02828;padding:3px 14px;font-weight:bold;font-size:clamp(13px,2.4vw,21px);letter-spacing:.14em;transform:rotate(-4deg);pointer-events:none;animation:debStamp .45s .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes debStamp{from{opacity:0;scale:2.4}to{opacity:.9;scale:1}}
+html.results-mode #ui .result-score{color:#8c2f2f;margin:4px 0 0}
+html.results-mode #ui .result-stats{display:block;margin:10px 0}
+html.results-mode #ui .stat{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;border:0;border-bottom:1px dotted #8d7648;padding:6px 2px;text-align:left;background:none}
+html.results-mode #ui .stat strong{display:inline;font-size:clamp(15px,2.6vw,19px);color:#8c2f2f}
+html.results-mode #ui .stat span{display:inline;margin:0;font-size:12px;color:#2b2a26;letter-spacing:.1em}
+/* portrait phones: map up top, panels docked below it */
+@media (max-aspect-ratio:1/1){
+html.question-active #ui,html.setup-mode #ui{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-height:58%}
+html.question-active #ui .q{font-size:clamp(18px,5.4vw,26px);margin:6px 0 12px}
+#map,#map2{transform:none}
+#compass{display:none}
+#gain-flash.persist{max-width:min(90vw,300px)}
+#gain-flash.persist strong{font-size:clamp(38px,13vw,60px)}
+#wbtns{flex-direction:column;align-items:center}
+}
 </style></head><body><div id="app"><div id="stage">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="mpSea" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#bcd0c8"/><stop offset=".6" stop-color="#a5bdb7"/><stop offset="1" stop-color="#86a19d"/></radialGradient>
@@ -159,8 +200,8 @@ html.embed #stage{max-width:none;border:0}
 <pattern id="mpWave" width="52" height="30" patternUnits="userSpaceOnUse"><path d="M4 9q4-5 8 0t8 0M30 23q4-5 8 0t8 0" fill="none" stroke="#4d6d72" stroke-opacity=".3" stroke-width="1.1" stroke-linecap="round"/></pattern>
 <pattern id="mpHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0H7" stroke="#8a6a35" stroke-opacity=".17" stroke-width="1.2"/></pattern>
 </defs></svg>
-<svg id="map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Cartoon world map"><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpSea)"/><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpWave)"/><g id="halo" class="mp-halo"></g><g id="land" style="fill:url(#mpLand);stroke:#5b4020;stroke-width:2.2;stroke-linejoin:round"></g><g id="landTex" class="mp-tex"></g><path id="grat" class="mp-grid"/><path id="aim" fill="none" style="stroke:var(--mut);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round"/><path id="trl" fill="none" style="stroke:var(--ac);stroke-width:2.5;stroke-dasharray:6 6"/><g id="mk"></g><g id="fx"></g><g id="pj" style="fill:var(--pj);stroke:var(--pj);stroke-linejoin:round"></g></svg>
-<svg id="map2" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Tactical detail map" style="display:none;pointer-events:none"><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpSea)"/><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpWave)"/><g id="halo2" class="mp-halo"></g><g id="land2" style="fill:url(#mpLand);stroke:#5b4020;stroke-width:2.2;stroke-linejoin:round"></g><g id="landTex2" class="mp-tex"></g><path id="grat2" class="mp-grid"/><g id="cit2"></g><g id="ctri2"></g><path id="aim2" fill="none" style="stroke:var(--ink);stroke-width:1.1;stroke-dasharray:1.8 4.5;stroke-linecap:round;opacity:.78"/><path id="trl2" fill="none" style="stroke:var(--ac);stroke-width:2.2;stroke-dasharray:5 4"/><g id="fx2"></g><g id="pj2" style="fill:var(--pj);stroke:var(--pj);stroke-linejoin:round"></g><g id="hud2"></g></svg>
+<svg id="map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartoon world map"><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpSea)"/><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpWave)"/><g id="halo" class="mp-halo"></g><g id="land" style="fill:url(#mpLand);stroke:#5b4020;stroke-width:2.2;stroke-linejoin:round"></g><g id="landTex" class="mp-tex"></g><path id="grat" class="mp-grid"/><path id="aim" fill="none" style="stroke:var(--mut);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round"/><path id="trl" fill="none" style="stroke:var(--ac);stroke-width:2.5;stroke-dasharray:6 6"/><g id="mk"></g><g id="fx"></g><g id="pj" style="fill:var(--pj);stroke:var(--pj);stroke-linejoin:round"></g></svg>
+<svg id="map2" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tactical detail map" style="display:none;pointer-events:none"><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpSea)"/><rect x="-400" y="-300" width="1800" height="1200" fill="url(#mpWave)"/><g id="halo2" class="mp-halo"></g><g id="land2" style="fill:url(#mpLand);stroke:#5b4020;stroke-width:2.2;stroke-linejoin:round"></g><g id="landTex2" class="mp-tex"></g><path id="grat2" class="mp-grid"/><g id="cit2"></g><g id="ctri2"></g><path id="aim2" fill="none" style="stroke:var(--ink);stroke-width:1.1;stroke-dasharray:1.8 4.5;stroke-linecap:round;opacity:.78"/><path id="trl2" fill="none" style="stroke:var(--ac);stroke-width:2.2;stroke-dasharray:5 4"/><g id="fx2"></g><g id="pj2" style="fill:var(--pj);stroke:var(--pj);stroke-linejoin:round"></g><g id="hud2"></g></svg>
 <div id="paper-fx" aria-hidden="true"><svg width="100%" height="100%">
 <defs>
 <filter id="pfN" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .09 1.8 0 0 0 -.7"/></filter>
@@ -170,8 +211,9 @@ html.embed #stage{max-width:none;border:0}
 <linearGradient id="pfCh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity="0"/><stop offset=".42" stop-color="#fff4d6" stop-opacity=".28"/><stop offset=".5" stop-color="#3a2208" stop-opacity=".34"/><stop offset=".62" stop-color="#3a2208" stop-opacity=".09"/><stop offset="1" stop-color="#3a2208" stop-opacity="0"/></linearGradient>
 <g id="pfK"><line x1="9%" y1="18%" x2="13%" y2="26%"/><line x1="13%" y1="26%" x2="12%" y2="33%"/><line x1="31%" y1="70%" x2="37%" y2="76%"/><line x1="58%" y1="12%" x2="63%" y2="19%"/><line x1="63%" y1="19%" x2="62%" y2="27%"/><line x1="82%" y1="58%" x2="88%" y2="64%"/><line x1="70%" y1="82%" x2="75%" y2="88%"/><line x1="20%" y1="44%" x2="25%" y2="50%"/><line x1="90%" y1="22%" x2="93%" y2="30%"/></g>
 </defs>
-<rect width="100%" height="100%" filter="url(#pfS)" opacity=".55"/>
-<rect width="100%" height="100%" filter="url(#pfN)" opacity=".5"/>
+<rect width="100%" height="100%" filter="url(#pfS)" opacity=".38"/>
+<rect width="100%" height="100%" filter="url(#pfN)" opacity=".34"/>
+<g stroke="#4a3418" stroke-opacity=".27" stroke-width="1" stroke-dasharray="6 5"><line x1="6.25%" y1="0" x2="6.25%" y2="100%"/><line x1="12.5%" y1="0" x2="12.5%" y2="100%"/><line x1="18.75%" y1="0" x2="18.75%" y2="100%"/><line x1="25.0%" y1="0" x2="25.0%" y2="100%"/><line x1="31.25%" y1="0" x2="31.25%" y2="100%"/><line x1="37.5%" y1="0" x2="37.5%" y2="100%"/><line x1="43.75%" y1="0" x2="43.75%" y2="100%"/><line x1="50.0%" y1="0" x2="50.0%" y2="100%"/><line x1="56.25%" y1="0" x2="56.25%" y2="100%"/><line x1="62.5%" y1="0" x2="62.5%" y2="100%"/><line x1="68.75%" y1="0" x2="68.75%" y2="100%"/><line x1="75.0%" y1="0" x2="75.0%" y2="100%"/><line x1="81.25%" y1="0" x2="81.25%" y2="100%"/><line x1="87.5%" y1="0" x2="87.5%" y2="100%"/><line x1="93.75%" y1="0" x2="93.75%" y2="100%"/><line x1="0" y1="11.11%" x2="100%" y2="11.11%"/><line x1="0" y1="22.22%" x2="100%" y2="22.22%"/><line x1="0" y1="33.33%" x2="100%" y2="33.33%"/><line x1="0" y1="44.44%" x2="100%" y2="44.44%"/><line x1="0" y1="55.56%" x2="100%" y2="55.56%"/><line x1="0" y1="66.67%" x2="100%" y2="66.67%"/><line x1="0" y1="77.78%" x2="100%" y2="77.78%"/><line x1="0" y1="88.89%" x2="100%" y2="88.89%"/></g>
 <rect x="24%" width="2%" height="100%" fill="url(#pfCv)"/><rect x="49%" width="2%" height="100%" fill="url(#pfCv)"/><rect x="74%" width="2%" height="100%" fill="url(#pfCv)"/><rect y="49%" width="100%" height="2%" fill="url(#pfCh)"/>
 <g stroke="#3a2208" stroke-opacity=".26" stroke-width="1"><line x1="25%" y1="0" x2="25.2%" y2="100%"/><line x1="50%" y1="0" x2="49.8%" y2="100%"/><line x1="75%" y1="0" x2="75.2%" y2="100%"/><line x1="0" y1="50%" x2="100%" y2="50.3%"/></g>
 <use href="#pfK" stroke="#3a2208" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/><use href="#pfK" transform="translate(1.6 1.6)" stroke="#fff4d6" stroke-opacity=".3" stroke-width="1" stroke-linecap="round"/>
@@ -371,7 +413,7 @@ html.embed #stage{max-width:none;border:0}
       </svg></span><span>E</span>
     </div>
     <p class="wsub">Global Ballistic Strategy &amp; Military History</p>
-    <button id="engage" type="button" onclick="window.startWardle&&window.startWardle()">Engage</button>
+    <div id="wbtns"><button id="engage-daily" type="button">Daily challenge</button><button id="engage" type="button">Free play</button></div><p id="wdaily-note"></p>
   </div>
 </div>
 </div><div id="atlas-intro" aria-hidden="true" role="presentation">
@@ -1173,7 +1215,7 @@ Name a Canadian military unit, ship, aircraft or weapon.##Canadian Corps:140;JTF
 const cd=n=>C.find(c=>c[0]===n);
 function geo(){const o=cd(F.o),[sx,sy]=pp(o[1],o[2]),bad=a=>{const y=sy+R/K*Math.sin(a);return y<12||y>488};while(F.a==null||bad(F.a))F.a=Math.random()*6.2832;return{o,sx,sy,vx:R/K*Math.cos(F.a),vy:R/K*Math.sin(F.a)}}
 const pt=(t,l=1)=>[((G.sx+G.vx*t)%1000+1000)%1000,G.sy+G.vy*t-45*Math.sin(Math.PI*t)*l];
-const pathD=(t0,t1)=>{let d='',p=null;for(let i=0;i<=60;i++){const u=t0+(t1-t0)*i/60,q=pt(u);d+=(!p||Math.abs(q[0]-p[0])>500?'M':'L')+q[0].toFixed(1)+' '+q[1].toFixed(1);p=q}return d};
+const pathD=(t0,t1)=>{let d='',p=null;const N=120,push=u=>{const q=pt(u);d+=(!p||Math.abs(q[0]-p[0])>500?'M':'L')+q[0].toFixed(1)+' '+q[1].toFixed(1);p=q};push(t0);for(let k=Math.floor(t0*N)+1;k<t1*N;k++)push(k/N);push(t1);return d};
 
 const CITIES=[
   ["London",-0.1,51.5],["Birmingham",-1.9,52.5],["Manchester",-2.2,53.5],["Edinburgh",-3.2,55.9],
@@ -1226,10 +1268,12 @@ function buildMap2(){
   }
 }
 
+function vbSize(z){const st=$('stage'),W=st?st.clientWidth:1,H=st?st.clientHeight:1;let vw=1000/z,vh=500/z;if(W>0&&H>0&&W/H<1.6){vh=vw*H/W;if(vh>500){vh=500;vw=vh*W/H}}return[vw,vh]}
+function alignMaps(){const pt0=window.innerWidth<window.innerHeight;['map','map2'].forEach(i=>{const m=$(i);if(m)m.setAttribute('preserveAspectRatio',pt0?'xMidYMin meet':'xMidYMid meet')})}
 function setMap2Viewport(cx,cy,z){
   const m2=$('map2');
   if(!m2)return;
-  const vw=1000/z,vh=500/z;
+  const[vw,vh]=vbSize(z);
   let vx=cx-vw/2,vy=cy-vh/2;
   vx=Math.max(0,Math.min(1000-vw,vx));
   vy=Math.max(0,Math.min(500-vh,vy));
@@ -1251,7 +1295,7 @@ function setZoomView(active,q,t,curKm){
     if($('aim2')){
       $('aim2').setAttribute('stroke-width','0.75');
       $('aim2').setAttribute('stroke-dasharray','1.2 3');
-      $('aim2').setAttribute('d',pathD(t,1));
+      $('aim2').setAttribute('d',pathD(0,1));
     }
     if($('trl2')){
       $('trl2').setAttribute('stroke-width','1.4');
@@ -1400,8 +1444,8 @@ $('ui').innerHTML=`<div class="hd">NEW LAUNCH</div><div class="g"><label>Assigne
 $('y').oninput=e=>{F.y=DECADES[+e.target.value];F.wi=0;refresh()};
 $('sw').onchange=e=>{F.wi=+e.target.value;refresh()};
 $('nh').onclick=()=>{F.a=null;refresh()};
-$('go').onclick=()=>{playSfx('launch');document.documentElement.classList.remove('answer-feedback','answer-top','answer-right');mode='play';S={q:selectMainQuestions(F.y),i:0,t:0,res:[],b:[],w:W(F.o,F.y),lp:null,br:0,r1:0,kills:0};step()};
-refresh()}
+$('go').onclick=()=>{playSfx('launch');document.documentElement.classList.remove('answer-feedback','answer-top','answer-right','setup-mode');mode='play';if(window.DAILY_ACTIVE)dailySet({started:Date.now()});S={q:window.DAILY_ACTIVE?DAILY.q.slice():selectMainQuestions(F.y),i:0,t:0,res:[],b:[],w:W(F.o,F.y),lp:null,br:0,r1:0,kills:0};step()};
+document.documentElement.classList.add('setup-mode');refresh()}
 
 let activeConfirm=null;
 let sfxContext=null,sfxEnabled=true;
@@ -1428,12 +1472,12 @@ function placeAnswerPanel(anchorPoints){
   ui.classList.toggle('answer-top',best.top);ui.classList.toggle('answer-right',best.right);
   document.documentElement.classList.add('answer-feedback');
 }
-function showPointsGain(points,rarity='',detail='',persist=false){playSfx('points');const old=$('gain-flash');if(old)old.remove();const el=document.createElement('div');el.id='gain-flash';if(persist)el.className='persist';el.innerHTML=`<strong>+${mid(points)}<small>PTS</small></strong><span>${E(rarity||'NO RARITY')}</span>${[].concat(detail||[]).map((d,i)=>`<em class="${i?'sub':'km'}">${E(d)}</em>`).join('')}`;$('stage').appendChild(el);if(!persist)setTimeout(()=>{if(el.isConnected)el.remove()},2400);return el}
-function dodgeBox(el){
+function showPointsGain(points,rarity='',detail='',persist=false){playSfx('points');const old=$('gain-flash');if(old)old.remove();const el=document.createElement('div');el.id='gain-flash';if(persist)el.className='persist';el.innerHTML=`<strong>+${mid(points)}<small>PTS</small></strong><span>${E(rarity||'NO RARITY')}</span>${[].concat(detail||[]).map((d,i)=>`<em class="${i===0?'km':/^~/.test(d)?'mid':'sub'}">${E(d.replace(/^~/,''))}</em>`).join('')}`;$('stage').appendChild(el);if(!persist)setTimeout(()=>{if(el.isConnected)el.remove()},2400);return el}
+function dodgeBox(el,getT){
   const st=$('stage');let cur=-1;
   (function tick(){if(!el.isConnected)return;
     const S0=st.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight,m=12,tp=34,W=S0.width,H=S0.height;
-    const m2=$('map2'),src=m2&&m2.style.display!=='none'?$('pj2'):$('pj');
+    const m2=$('map2'),src=getT?getT():(m2&&m2.style.display!=='none'?$('pj2'):$('pj'));
     let mx=null,my=null;if(src){const r=src.getBoundingClientRect();if(r.width||r.height){mx=r.left+r.width/2-S0.left;my=r.top+r.height/2-S0.top}}
     const C=[[m,tp],[W-w-m,tp],[m,H-h-m],[W-w-m,H-h-m]];
     const dist=c=>{if(mx===null)return 999;const dx=Math.max(c[0]-mx,0,mx-(c[0]+w)),dy=Math.max(c[1]-my,0,my-(c[1]+h));return Math.hypot(dx,dy)};
@@ -1522,7 +1566,7 @@ function setMap1Zoom(lp,z){
   const m1=$('map');
   if(!m1)return;
   if(!lp||z<=1.01){m1.setAttribute('viewBox','0 0 1000 500');return;}
-  const vw=1000/z,vh=500/z;
+  const[vw,vh]=vbSize(z);
   let vx=lp[0]-vw/2,vy=lp[1]-vh/2;
   vx=Math.max(0,Math.min(1000-vw,vx));
   vy=Math.max(0,Math.min(500-vh,vy));
@@ -1551,12 +1595,12 @@ anim(1,S.landZoom,1500,z=>setMap1Zoom(lp,z),()=>{
   marks();
   document.documentElement.classList.remove('answer-feedback','answer-top','answer-right','question-active');$('ui').classList.remove('answer-top','answer-right');
   document.documentElement.classList.add('country-reveal');
-  $('ui').innerHTML=`<div class="hd">TARGET COUNTRY IDENTIFIED</div><div class="country-name">${E(F.tg)}</div><p class="country-explain">${bd*K<150?`Your impact point is closest to ${E(F.tg)}.`:`Your impact point is approximately ${mid(bd*K)} km from ${E(F.tg)}, the nearest eligible country.`}<br><br>${E(F.o)} is excluded because it is your launch country. The nearest remaining country is therefore selected as your intelligence theatre.</p><p class="mt">INTELLIGENCE THEATRE: <b>${E(bw)}</b><br>Two detonation questions will now determine the blast radius and estimated casualties.</p><div class="row" style="justify-content:center"><button id="bn" type="button">Enter theatre</button></div>`;
+  $('ui').innerHTML=`<div class="hd">TARGET COUNTRY IDENTIFIED</div><div class="country-name">${E(F.tg)}</div><p class="country-explain">${bd*K<150?'Direct impact.':`${mid(bd*K)} km from your impact point.`}</p><p class="mt">INTELLIGENCE THEATRE: <b>${E(bw)}</b></p><div class="row" style="justify-content:center"><button id="bn" type="button">Enter theatre</button></div>`;
   $('bn').onclick=()=>{document.documentElement.classList.remove('country-reveal');setMap1Zoom(targetPoint,S.landZoom);bstep()};
   });
 })})}
 
-function bstep(){clearZoomTimer();if(S.lp&&S.landZoom)setMap1Zoom(S.countryFocus||S.lp,S.landZoom);if($('pj'))$('pj').innerHTML='';if($('pj2'))$('pj2').innerHTML='';if($('trl'))$('trl').setAttribute('d','');if($('trl2'))$('trl2').setAttribute('d','');const p=S.bq[S.bi];quiz(p,`BONUS ${S.bi+1}/2 · ${F.tg} · ${S.bw}`,'Detonate',m=>{const d=m?m.d:0,tr=m?tier(d):null;playSfx('impact');showPointsGain(d,tr?tr.nm:'NO RARITY');
+function bstep(){clearZoomTimer();if(S.lp&&S.landZoom)setMap1Zoom(S.countryFocus||S.lp,S.landZoom);if($('pj'))$('pj').innerHTML='';if($('pj2'))$('pj2').innerHTML='';if($('trl'))$('trl').setAttribute('d','');if($('trl2'))$('trl2').setAttribute('d','');const p=S.bq[S.bi];quiz(p,`BONUS ${S.bi+1}/2 · ${F.tg} · ${S.bw}`,'Detonate',m=>{const d=m?m.d:0,tr=m?tier(d):null;playSfx('impact');
 const addR=d?Math.round(45+Math.pow(d/1000,1.35)*1155):0;
 const prevR=S.br,prevKills=S.kills;
 if(S.bi===0)S.r1=addR;
@@ -1576,13 +1620,14 @@ anim(prevR,S.br,addR?1600:250,(r,k)=>{
   renderBlast(S.lp,r,S.bi===1?S.r1:0,false,false);
 },()=>{
   setMap1Zoom(S.countryFocus||S.lp,lockedZoom);
-  renderBlast(S.lp,S.br,S.bi===1?S.r1:0,addR>0,false);
+  renderBlast(S.lp,S.br,S.bi===1?S.r1:0,addR>0,false);sn.enable();
 });
-const seaNote=overSea?` · <i>Detonation over sea (${Math.round(imp.seaRatio*100)}% water) — casualties heavily attenuated</i>`:'';
-$('ui').innerHTML=`<div class="hd">BONUS ${S.bi+1}/2 · DETONATION</div><p class="sc">+${d} pts · ${addR?`+${mid(addR)} km blast`:'dud'}</p><p>${m?`${E(m.n)}: ${rw(d)} (${d}/1,000).`:'Time ran out.'}</p><p class="mt">${tr?`RARITY: <b>T${tr.rk} · ${E(tr.nm)}</b> · `:'RARITY: — · '}Blast radius: <b>${mid(S.br)} km</b> · Est. kills: <b>~${mid(S.kills)}</b>${S.bi===1&&addKills?` (+~${mid(addKills)})`:''}${seaNote}</p><div class="row"><button id="n" type="button">${S.bi<1?'Next':'Result'}</button></div>`;placeAnswerPanel([S.lp]);$('n').onclick=()=>{clearZoomTimer();renderBlast(S.lp,S.br,S.bi===1?S.r1:0,false,false);S.bi++;S.bi<2?bstep():fin()}})}
+const gb=showPointsGain(d,tr?tr.nm:'NO RARITY',[addR?`+${mid(addR)} km blast`:'Dud',`~Radius ${mid(S.br)} km · ~${mid(S.kills)} killed${S.bi===1&&addKills?` (+~${mid(addKills)})`:''}`,m?m.n:'Time ran out'].concat(overSea?['Over sea: casualties attenuated']:[]),true);
+$('ui').innerHTML='';document.documentElement.classList.add('score-phase');
+const sn=makeNext(S.bi<1?'Next':'Result',()=>{clearZoomTimer();renderBlast(S.lp,S.br,S.bi===1?S.r1:0,false,false);S.bi++;S.bi<2?bstep():fin()},gb);dodgeBox(gb,()=>$('fx'))})}
 
-function fin(){clearZoomTimer();setZoomView(false);setMap1Zoom(null,1);document.documentElement.classList.remove('question-active','answer-feedback','answer-top','answer-right','country-reveal');document.documentElement.classList.add('results-mode');const km=Math.round(S.t*R),bp=S.b.reduce((s,r)=>s+r.pts,0),mainPts=S.res.reduce((s,r)=>s+r.pts,0),difficultyBonus=S.res.reduce((s,r)=>s+Math.max(0,r.pts-r.d),0),impact=Math.round(1000*Math.log10(1+Math.max(0,S.kills))/Math.log10(1+1800000000)),finalScore=km+mainPts+bp+impact;
-$('ui').innerHTML=`<div class="result-title">MISSION COMPLETE</div><div class="result-score">${mid(finalScore)}</div><div class="result-sub">TOTAL POINTS</div><div class="result-stats"><div class="stat"><strong>~${mid(S.kills)}</strong><span>Estimated deaths</span></div><div class="stat"><strong>${mid(S.br)} km</strong><span>Final blast radius</span></div><div class="stat"><strong>${mid(km)} km</strong><span>Flight distance</span></div><div class="stat"><strong>+${mid(difficultyBonus)}</strong><span>Difficulty bonus included</span></div></div><div class="result-meta">${E(S.w.n)} · ${F.o} · ${decLabel(getDecade(F.y))} · Landing near ${E(F.tg)}</div><div class="result-breakdown"><span>Flight <b>${mid(km)}</b></span><span>Main questions <b>${mid(mainPts)}</b></span><span>Bonus questions <b>${mid(bp)}</b></span><span>Impact <b>${mid(impact)}</b></span></div><p class="mt" style="text-align:center;font-size:10px">Difficulty bonus is already included in Main questions; it is not added twice.</p><details><summary>Answers &amp; difficulty breakdown</summary>${[...S.res.map(r=>[r.q,r.n,`${r.km} km${r.tr?` · T${r.tr.rk} ${r.tr.nm} (${r.d})`:''} · D${r.diff} (×${r.mult.toFixed(2)}) · Base ${mid(r.d)} + ${mid(Math.max(0,r.pts-r.d))} difficulty bonus = ${mid(r.pts)} pts`]),...S.b.map(r=>[r.q,r.n,r.pts+' pts'+(r.tr?` · +${mid(r.addR)} km · ~${mid(r.addKills)} kills${r.overSea?' (sea)':''}`:'')])].map(r=>`<div class="dp"><span>${E(r[0])}<br><span class="mt">${r[1]?E(r[1]):'no answer'}</span></span><b>${r[2]}</b></div>`).join('')}</details><div class="row" style="justify-content:center;margin-top:16px"><button id="h" type="button">New launch</button></div>`;$('h').onclick=()=>{document.documentElement.classList.remove('results-mode');S=null;setup()}}
+function fin(){clearZoomTimer();setZoomView(false);setMap1Zoom(null,1);document.documentElement.classList.remove('question-active','answer-feedback','answer-top','answer-right','country-reveal');document.documentElement.classList.add('results-mode');const km=Math.round(S.t*R),bp=S.b.reduce((s,r)=>s+r.pts,0),mainPts=S.res.reduce((s,r)=>s+r.pts,0),difficultyBonus=S.res.reduce((s,r)=>s+Math.max(0,r.pts-r.d),0),impact=Math.round(1000*Math.log10(1+Math.max(0,S.kills))/Math.log10(1+1800000000)),finalScore=km+mainPts+bp+impact;const dly=!!window.DAILY_ACTIVE;if(dly)dailySet(Object.assign(dailyGet()||{},{done:true,finished:Date.now(),score:finalScore}));
+$('ui').innerHTML=`<div class="deb-head">JOINT INTELLIGENCE BUREAU<small>AFTER-ACTION REPORT · EYES ONLY${dly?' · DAILY CHALLENGE':''}</small></div><hr class="deb-rule"><div class="deb-stamp">MISSION COMPLETE</div><div class="result-score">${mid(finalScore)}</div><div class="result-sub">TOTAL POINTS</div><div class="result-stats"><div class="stat"><strong>~${mid(S.kills)}</strong><span>Estimated deaths</span></div><div class="stat"><strong>${mid(S.br)} km</strong><span>Final blast radius</span></div><div class="stat"><strong>${mid(km)} km</strong><span>Flight distance</span></div><div class="stat"><strong>+${mid(difficultyBonus)}</strong><span>Difficulty bonus included</span></div></div><div class="result-meta">${E(S.w.n)} · ${F.o} · ${decLabel(getDecade(F.y))} · Landing near ${E(F.tg)}</div><div class="result-breakdown"><span>Flight <b>${mid(km)}</b></span><span>Main questions <b>${mid(mainPts)}</b></span><span>Bonus questions <b>${mid(bp)}</b></span><span>Impact <b>${mid(impact)}</b></span></div><p class="mt" style="text-align:center;font-size:10px">Difficulty bonus is already included in Main questions; it is not added twice.</p><details><summary>Answers &amp; difficulty breakdown</summary>${[...S.res.map(r=>[r.q,r.n,`${r.km} km${r.tr?` · T${r.tr.rk} ${r.tr.nm} (${r.d})`:''} · D${r.diff} (×${r.mult.toFixed(2)}) · Base ${mid(r.d)} + ${mid(Math.max(0,r.pts-r.d))} difficulty bonus = ${mid(r.pts)} pts`]),...S.b.map(r=>[r.q,r.n,r.pts+' pts'+(r.tr?` · +${mid(r.addR)} km · ~${mid(r.addKills)} kills${r.overSea?' (sea)':''}`:'')])].map(r=>`<div class="dp"><span>${E(r[0])}<br><span class="mt">${r[1]?E(r[1]):'no answer'}</span></span><b>${r[2]}</b></div>`).join('')}</details>${dly?`<p class="mt" style="text-align:center;margin-top:14px">NEXT DAILY CHALLENGE UNLOCKS AT 08:00 · IN ${fmtLeft(dailyLockedUntil()-Date.now())}</p>`:''}<div class="row" style="justify-content:center;margin-top:16px"><button id="h" type="button">${dly?'Free play':'New launch'}</button></div>`;$('h').onclick=()=>{window.DAILY_ACTIVE=false;document.documentElement.classList.remove('results-mode');S=null;setup()}}
 
 try{if(window.self!==window.top)document.documentElement.classList.add('embed')}catch(_){document.documentElement.classList.add('embed')}
 (function setupViewportFit(){
@@ -1613,10 +1658,30 @@ try{if(window.self!==window.top)document.documentElement.classList.add('embed')}
   });
   document.addEventListener('focusout',()=>{setTimeout(syncViewport,120)});
 })();
-window.startWardle=function(){
+const DK='wardle_daily_v1';
+function dailyGet(){try{return JSON.parse(localStorage.getItem(DK)||'null')}catch(_){return null}}
+function dailySet(o){try{localStorage.setItem(DK,JSON.stringify(o))}catch(_){}}
+function nextReset(ts){const r=new Date(ts);r.setHours(8,0,0,0);if(r.getTime()<=ts)r.setDate(r.getDate()+1);return r.getTime()}
+function dailyLockedUntil(){const v=dailyGet();if(!v||!v.started)return 0;const u=nextReset(v.started);return u>Date.now()?u:0}
+function fmtLeft(ms){const t=Math.max(0,Math.floor(ms/1000));return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function updDaily(){const b=$('engage-daily'),n=$('wdaily-note');if(!b||!n)return;const u=dailyLockedUntil(),v=dailyGet();if(u){b.disabled=true;n.textContent=(v&&v.done?'Daily complete'+(v.score!=null?' · score '+mid(v.score):''):'Daily already attempted')+' · next challenge in '+fmtLeft(u-Date.now())}else{b.disabled=false;n.textContent='Today\'s daily challenge is ready'}}
+// PLACEHOLDER daily challenge: replace the origin / decade / seven questions below (format: question##Answer:rarity-score;Answer:score:alt-spelling)
+const DAILY={o:'France',y:1940,wi:0,q:[
+ 'PLACEHOLDER 1: Name a battle of the Napoleonic Wars.##Waterloo:60;Austerlitz:90;Trafalgar:110;Borodino:170;Leipzig:200;Jena:300;Wagram:420;Eylau:520;Friedland:560;Salamanca:640',
+ 'PLACEHOLDER 2: Name a famous siege in history.##Stalingrad:70;Leningrad:120;Troy:150;Vienna:260;Constantinople:300;Tobruk:420;Malta:450;Sevastopol:500;Khartoum:700;Dien Bien Phu:760',
+ 'PLACEHOLDER 3: Name a naval battle of the Second World War.##Midway:60;Leyte Gulf:150;Coral Sea:240;River Plate:380;Cape Matapan:520;Denmark Strait:540;Savo Island:600;Surigao Strait:760',
+ 'PLACEHOLDER 4: Name a weapon used in the First World War.##Machine gun:50;Tank:70;Mustard gas:100;Flamethrower:300;Zeppelin:350;Mills bomb:520;Lewis gun:560;Livens projector:900',
+ 'PLACEHOLDER 5: Name a Roman general or emperor who led armies.##Julius Caesar:50;Scipio Africanus:140;Pompey:190;Trajan:260;Belisarius:560;Germanicus:600;Stilicho:800',
+ 'PLACEHOLDER 6: Name a Cold War crisis or conflict.##Cuban Missile Crisis:60;Korean War:90;Vietnam War:100;Berlin Blockade:200;Suez Crisis:330;Prague Spring:560;Angolan Civil War:690;Able Archer 83:900',
+ 'PLACEHOLDER 7: Name a commander of the American Civil War.##Ulysses S. Grant:50:grant;Robert E. Lee:55:lee;William Sherman:130:sherman;Stonewall Jackson:150:jackson;George McClellan:300:mcclellan;George Meade:420:meade;Joseph Johnston:600:johnston;Jubal Early:780:early'
+].map(l=>{const o=pr(l);o.diff=3;return o})};
+window.startWardle=function(mode){
   const w=$('welcome'),A=$('atlas-intro'),cv=$('oc-globe'),bg=$('oc-bg');
   if(!w||w.dataset.done)return;
-  w.dataset.done='1';
+  const daily=mode==='daily';
+  if(daily&&dailyLockedUntil())return;
+  w.dataset.done='1';window.DAILY_ACTIVE=daily;
+  if(daily){F.o=DAILY.o;F.y=DAILY.y;F.wi=DAILY.wi;refresh()}
   const hideW=()=>{w.classList.add('hide');setTimeout(()=>{w.style.display='none'},360)};
   if(!A||!cv||!cv.getContext){hideW();return}
   function run(){
@@ -1703,7 +1768,7 @@ window.startWardle=function(){
       const t=now-t0+off,u=cl((t-T0)/SP),z=cl((t-tZS)/ZM),ez=z<.5?4*z*z*z:1-Math.pow(2-2*z,3)/2,ss=cl(u/.14);
       vL=LON+900*(1-(1-Math.pow(1-u,2.6))*(ss*ss*(3-2*ss)));   // slow start, long spin, gradual stop on the real longitude
       vT=22+(LAT-22)*ez;                                        // camera tilts down onto the country's latitude
-      R=Math.min(W*.3,H*.25)*Math.pow(7,ez);cx=W/2;cy=H/2;     // push in towards the marker, now at the globe centre
+      R=Math.min(W*.36,H*.25)*Math.pow(7,ez);cx=W/2;cy=H/2;     // push in towards the marker, now at the globe centre
       bg.style.transform=`scale(${1+.35*ez})`;
       if(ac){const dt=Math.max(1,now-pt),sp=pvL===null?0:Math.min(400,Math.abs(pvL-vL)/dt*1000),c=ac.currentTime;pvL=vL;pt=now;
         spG.gain.setTargetAtTime(Math.min(.09,sp/300*.09),c,.05);spF.frequency.setTargetAtTime(250+sp*4,c,.05);
@@ -1719,7 +1784,7 @@ window.startWardle=function(){
     }
     function skip(){if(!t0)return;const t=performance.now()-t0+off;if(t<tZE)off+=tZE-t+1;else if(t>tZE+700)leave()}
     function key(e){if(e.key==='m'||e.key==='M'){if(mg)mg.gain.value=mg.gain.value?0:.9;return}if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();skip()}}
-    function leave(){if(done)return;done=true;if(ac){nz(.8,'bandpass',1800,400,.12);ambG.gain.setTargetAtTime(0,ac.currentTime,.25);spG.gain.setTargetAtTime(0,ac.currentTime,.1)}A.classList.add('leave');A.classList.remove('on');setTimeout(cleanup,950)}
+    function leave(){if(done)return;done=true;if(window.DAILY_ACTIVE&&mode==='setup'){try{$('go').onclick()}catch(e){console.error(e)}}if(ac){nz(.8,'bandpass',1800,400,.12);ambG.gain.setTargetAtTime(0,ac.currentTime,.25);spG.gain.setTargetAtTime(0,ac.currentTime,.1)}A.classList.add('leave');A.classList.remove('on');setTimeout(cleanup,950)}
     function cleanup(){if(ac){try{ambS.stop();spS.stop();hm.stop();ac.close()}catch(e){}}cancelAnimationFrame(raf);clearTimeout(fail);window.removeEventListener('resize',fit);document.removeEventListener('keydown',key);A.removeEventListener('click',skip);A.classList.remove('active','on','leave','letter');A.setAttribute('aria-hidden','true');bg.style.transform=''}
     A.setAttribute('aria-hidden','false');A.classList.add('active');fit();void A.offsetWidth;A.classList.add('on');hideW();
     window.addEventListener('resize',fit);document.addEventListener('keydown',key);A.addEventListener('click',skip);
@@ -1728,11 +1793,12 @@ window.startWardle=function(){
   try{run()}catch(e){console.error(e);A.classList.remove('active','on');hideW()}
 };
 function bootWardle(){
+  alignMaps();window.addEventListener('resize',alignMaps);
   const LHTML=LAND.map(poly).join('');
   if($('land'))$('land').innerHTML=LHTML;['halo','landTex'].forEach(i=>{if($(i))$(i).innerHTML=LHTML});if($('grat'))$('grat').setAttribute('d',gratD());
   buildMap2();
   if($('wland'))$('wland').innerHTML=LHTML;
-  if($('engage'))$('engage').onclick=window.startWardle;
+  if($('engage'))$('engage').onclick=()=>window.startWardle('free');if($('engage-daily'))$('engage-daily').onclick=()=>window.startWardle('daily');updDaily();setInterval(updDaily,1000);
   setup();
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',bootWardle)}else{bootWardle()}
